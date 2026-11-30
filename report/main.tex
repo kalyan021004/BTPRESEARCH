@@ -1,0 +1,49 @@
+% BTP report: MVC-free statistical EMG parameters, healthy vs post-stroke reaching.
+% Compile from the report/ folder:  pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Rules: every result number is quoted from generated/numbers.md; figures from ../figures/ (PDF);
+% tables from generated/*.tex. Regenerate those with `python -m src.make_report_assets`.
+% \cite{TODO} marks a claim that still needs a checked reference (never invent one).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figures/}}
+
+\title{MVC-free statistical EMG parameters that separate post-stroke\\
+       and healthy reaching\\[0.5em]
+       \large B.Tech Project (BTP) Report}
+\author{TODO: student name, roll number\\
+        TODO: supervisor\\
+        IIIT Sri City}
+\date{TODO: submission date}
+
+\begin{document}
+\maketitle
+
+% ABSTRACT
+
+% SECTION 1 INTRODUCTION
+
+% SECTION 2 DATA
+
+% SECTION 3 METHODS
+
+% SECTION 4 RESULTS
+
+% SECTION 5 DISCUSSION
+
+% SECTION 6 LIMITATIONS
+
+% SECTION 7 CONCLUSION
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

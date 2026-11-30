@@ -231,7 +231,7 @@ def write_table(df: pd.DataFrame, out: Path, name: str, caption: str) -> None:
     md = [f"**{caption}**", "", "| " + " | ".join(df.columns) + " |", "|" + "---|" * len(df.columns)]
     md += ["| " + " | ".join(str(v) for v in row) + " |" for row in df.itertuples(index=False)]
     (out / f"{name}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    esc = lambda t: str(t).replace("_", r"\_").replace("%", r"\%").replace("&", r"\&").replace("<", r"$<$")
+    esc = lambda t: str(t).replace("_", r"\_").replace("%", r"\%").replace("&", r"\&").replace("<", r"$<$").replace("#", r"\#")
     tex = [r"\begin{table}[htbp]", r"\centering", r"\small", rf"\caption{{{esc(caption)}}}",
            rf"\label{{tab:{name}}}", r"\resizebox{\textwidth}{!}{\begin{tabular}{" + "l" * len(df.columns) + "}",
            r"\hline", " & ".join(esc(c) for c in df.columns) + r" \\", r"\hline"]
