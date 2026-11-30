@@ -29,7 +29,44 @@
 
 % ABSTRACT
 
-% SECTION 1 INTRODUCTION
+\section{Introduction}
+\label{sec:intro}
+
+Stroke often leaves lasting weakness and poor control of the arm, which makes everyday reaching
+slow and effortful \cite{TODO}. Surface electromyography (EMG) records muscle activity
+non-invasively during such movements and is widely used to describe how muscle control changes
+after stroke \cite{TODO}.
+
+Most EMG comparisons between people express muscle activity as a percentage of a maximum
+voluntary contraction (\%MVC), recorded in a separate test where the person pushes as hard as they
+can \cite{TODO}. After a stroke this reference is questionable, because a weak or poorly controlled
+muscle may not reach its true maximum in the test. Our earlier analysis of the same dataset showed
+this directly: during ordinary reaching, muscle activity exceeded the recorded ``maximum'' in 33\,\%
+of stroke muscle values but only 6\,\% of healthy ones ($p = 0.007$; earlier project report
+\cite{TODO}). Any measure built on \%MVC is therefore hard to interpret in this group.
+
+That earlier project also built a normative baseline from \%MVC effort, co-activation and direction
+tuning, and showed that standard machine-learning classifiers separate the two groups well
+\cite{TODO}. Such classification is common, so this project asks a different question:
+\emph{which simple, interpretable properties of the EMG signal differ after stroke, without using
+the MVC at all?}
+
+\paragraph{Aim.} To define, before looking at the results, ten MVC-free statistical parameters of
+reaching EMG, and to test which of them separate post-stroke patients from healthy people. Every
+parameter is either scale-free or a time, frequency or shape measure, so it does not depend on
+electrode gain, skin properties or the MVC.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item A pre-specified set of ten MVC-free parameters covering timing, signal statistics and
+        muscle coordination (Section~\ref{sec:methods}).
+  \item A conservative statistical analysis with the subject as the unit, false-discovery-rate
+        correction, effect sizes with confidence intervals, reliability and redundancy checks, and
+        robustness analyses (Sections~\ref{sec:methods} and~\ref{sec:results}).
+  \item An interpretation of the parameters that differ, including a comparison with an earlier
+        synergy analysis of the same data \cite{israely2018synergies} (Section~\ref{sec:discussion}).
+\end{itemize}
+
 
 % SECTION 2 DATA
 
