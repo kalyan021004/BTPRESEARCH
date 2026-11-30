@@ -1,0 +1,201 @@
+# Key numbers (generated from results/summary.json - do not edit by hand)
+
+- n_healthy: 12
+- n_stroke: 10
+- n_primary: 10
+- alpha: 0.050
+- n_significant: 4
+- significant: P10_synergy_vaf1, P2_repetition_consistency, P9_direction_tuning, P1_fragmentation
+- best_parameter: P10_synergy_vaf1
+- best_auc: 0.958
+- best_auc_ci: 0.858, 1.000
+- best_separation: 0.958
+- primary.P10_synergy_vaf1.auc: 0.958
+- primary.P10_synergy_vaf1.auc_ci: 0.858, 1.000
+- primary.P10_synergy_vaf1.p: <0.001
+- primary.P10_synergy_vaf1.q: 0.0033
+- primary.P10_synergy_vaf1.cliffs_delta: 0.917
+- primary.P10_synergy_vaf1.median_healthy: 0.797
+- primary.P10_synergy_vaf1.median_stroke: 0.886
+- primary.P10_synergy_vaf1.observed: higher in stroke
+- primary.P2_repetition_consistency.auc: 0.100
+- primary.P2_repetition_consistency.auc_ci: 0.000, 0.258
+- primary.P2_repetition_consistency.p: 0.0017
+- primary.P2_repetition_consistency.q: 0.0072
+- primary.P2_repetition_consistency.cliffs_delta: -0.800
+- primary.P2_repetition_consistency.median_healthy: 0.555
+- primary.P2_repetition_consistency.median_stroke: 0.438
+- primary.P2_repetition_consistency.observed: lower in stroke
+- primary.P9_direction_tuning.auc: 0.108
+- primary.P9_direction_tuning.auc_ci: 0.000, 0.283
+- primary.P9_direction_tuning.p: 0.0022
+- primary.P9_direction_tuning.q: 0.0072
+- primary.P9_direction_tuning.cliffs_delta: -0.783
+- primary.P9_direction_tuning.median_healthy: 0.810
+- primary.P9_direction_tuning.median_stroke: 0.534
+- primary.P9_direction_tuning.observed: lower in stroke
+- primary.P1_fragmentation.auc: 0.850
+- primary.P1_fragmentation.auc_ci: 0.658, 0.975
+- primary.P1_fragmentation.p: 0.0062
+- primary.P1_fragmentation.q: 0.016
+- primary.P1_fragmentation.cliffs_delta: 0.700
+- primary.P1_fragmentation.median_healthy: 2.196
+- primary.P1_fragmentation.median_stroke: 3.221
+- primary.P1_fragmentation.observed: higher in stroke
+- primary.P3_movement_duration.auc: 0.783
+- primary.P3_movement_duration.auc_ci: 0.550, 1.000
+- primary.P3_movement_duration.p: 0.027
+- primary.P3_movement_duration.q: 0.054
+- primary.P3_movement_duration.cliffs_delta: 0.567
+- primary.P3_movement_duration.median_healthy: 2.064
+- primary.P3_movement_duration.median_stroke: 2.530
+- primary.P3_movement_duration.observed: higher in stroke
+- primary.P5_kurtosis.auc: 0.283
+- primary.P5_kurtosis.auc_ci: 0.091, 0.533
+- primary.P5_kurtosis.p: 0.093
+- primary.P5_kurtosis.q: 0.154
+- primary.P5_kurtosis.cliffs_delta: -0.433
+- primary.P5_kurtosis.median_healthy: 0.748
+- primary.P5_kurtosis.median_stroke: 0.432
+- primary.P5_kurtosis.observed: lower in stroke
+- primary.P8_antagonist_correlation.auc: 0.675
+- primary.P8_antagonist_correlation.auc_ci: 0.417, 0.900
+- primary.P8_antagonist_correlation.p: 0.176
+- primary.P8_antagonist_correlation.q: 0.252
+- primary.P8_antagonist_correlation.cliffs_delta: 0.350
+- primary.P8_antagonist_correlation.median_healthy: 0.141
+- primary.P8_antagonist_correlation.median_stroke: 0.195
+- primary.P8_antagonist_correlation.observed: higher in stroke
+- primary.P7_beta_coherence.auc: 0.642
+- primary.P7_beta_coherence.auc_ci: 0.367, 0.892
+- primary.P7_beta_coherence.p: 0.277
+- primary.P7_beta_coherence.q: 0.346
+- primary.P7_beta_coherence.cliffs_delta: 0.283
+- primary.P7_beta_coherence.median_healthy: 0.011
+- primary.P7_beta_coherence.median_stroke: 0.018
+- primary.P7_beta_coherence.observed: higher in stroke
+- primary.P6_sample_entropy.auc: 0.617
+- primary.P6_sample_entropy.auc_ci: 0.350, 0.875
+- primary.P6_sample_entropy.p: 0.373
+- primary.P6_sample_entropy.q: 0.415
+- primary.P6_sample_entropy.cliffs_delta: 0.233
+- primary.P6_sample_entropy.median_healthy: 0.671
+- primary.P6_sample_entropy.median_stroke: 0.699
+- primary.P6_sample_entropy.observed: higher in stroke
+- primary.P4_median_frequency.auc: 0.442
+- primary.P4_median_frequency.auc_ci: 0.200, 0.700
+- primary.P4_median_frequency.p: 0.668
+- primary.P4_median_frequency.q: 0.668
+- primary.P4_median_frequency.cliffs_delta: -0.117
+- primary.P4_median_frequency.median_healthy: 76.720
+- primary.P4_median_frequency.median_stroke: 75.114
+- primary.P4_median_frequency.observed: lower in stroke
+- exploratory.exploratory_vaf1_centred.auc: 0.767
+- exploratory.exploratory_vaf1_centred.auc_ci: 0.533, 0.950
+- exploratory.exploratory_vaf1_centred.p_unadjusted: 0.038
+- exploratory.exploratory_vaf1_centred.median_healthy: 0.320
+- exploratory.exploratory_vaf1_centred.median_stroke: 0.397
+- reliability.P1_fragmentation|healthy.icc: 0.970
+- reliability.P1_fragmentation|healthy.rating: excellent
+- reliability.P1_fragmentation|healthy.mdc: 0.250
+- reliability.P1_fragmentation|stroke.icc: 0.948
+- reliability.P1_fragmentation|stroke.rating: excellent
+- reliability.P1_fragmentation|stroke.mdc: 0.562
+- reliability.P2_repetition_consistency|healthy.icc: 0.893
+- reliability.P2_repetition_consistency|healthy.rating: good
+- reliability.P2_repetition_consistency|healthy.mdc: 0.064
+- reliability.P2_repetition_consistency|stroke.icc: 0.894
+- reliability.P2_repetition_consistency|stroke.rating: good
+- reliability.P2_repetition_consistency|stroke.mdc: 0.073
+- reliability.P3_movement_duration|healthy.icc: 0.916
+- reliability.P3_movement_duration|healthy.rating: excellent
+- reliability.P3_movement_duration|healthy.mdc: 0.233
+- reliability.P3_movement_duration|stroke.icc: 0.972
+- reliability.P3_movement_duration|stroke.rating: excellent
+- reliability.P3_movement_duration|stroke.mdc: 0.407
+- reliability.P4_median_frequency|healthy.icc: 0.982
+- reliability.P4_median_frequency|healthy.rating: excellent
+- reliability.P4_median_frequency|healthy.mdc: 3.470
+- reliability.P4_median_frequency|stroke.icc: 0.993
+- reliability.P4_median_frequency|stroke.rating: excellent
+- reliability.P4_median_frequency|stroke.mdc: 1.681
+- reliability.P5_kurtosis|healthy.icc: 0.938
+- reliability.P5_kurtosis|healthy.rating: excellent
+- reliability.P5_kurtosis|healthy.mdc: 0.241
+- reliability.P5_kurtosis|stroke.icc: 0.907
+- reliability.P5_kurtosis|stroke.rating: excellent
+- reliability.P5_kurtosis|stroke.mdc: 0.288
+- reliability.P6_sample_entropy|healthy.icc: 0.735
+- reliability.P6_sample_entropy|healthy.rating: moderate
+- reliability.P6_sample_entropy|healthy.mdc: 0.046
+- reliability.P6_sample_entropy|stroke.icc: 0.943
+- reliability.P6_sample_entropy|stroke.rating: excellent
+- reliability.P6_sample_entropy|stroke.mdc: 0.029
+- reliability.P7_beta_coherence|healthy.icc: 0.934
+- reliability.P7_beta_coherence|healthy.rating: excellent
+- reliability.P7_beta_coherence|healthy.mdc: 0.004
+- reliability.P7_beta_coherence|stroke.icc: 0.950
+- reliability.P7_beta_coherence|stroke.rating: excellent
+- reliability.P7_beta_coherence|stroke.mdc: 0.010
+- reliability.P8_antagonist_correlation|healthy.icc: 0.877
+- reliability.P8_antagonist_correlation|healthy.rating: good
+- reliability.P8_antagonist_correlation|healthy.mdc: 0.104
+- reliability.P8_antagonist_correlation|stroke.icc: 0.989
+- reliability.P8_antagonist_correlation|stroke.rating: excellent
+- reliability.P8_antagonist_correlation|stroke.mdc: 0.046
+- reliability.P9_direction_tuning|healthy.icc: 0.660
+- reliability.P9_direction_tuning|healthy.rating: moderate
+- reliability.P9_direction_tuning|healthy.mdc: 0.192
+- reliability.P9_direction_tuning|stroke.icc: 0.759
+- reliability.P9_direction_tuning|stroke.rating: good
+- reliability.P9_direction_tuning|stroke.mdc: 0.216
+- reliability.P10_synergy_vaf1|healthy.icc: 0.871
+- reliability.P10_synergy_vaf1|healthy.rating: good
+- reliability.P10_synergy_vaf1|healthy.mdc: 0.044
+- reliability.P10_synergy_vaf1|stroke.icc: 0.852
+- reliability.P10_synergy_vaf1|stroke.rating: good
+- reliability.P10_synergy_vaf1|stroke.mdc: 0.036
+- correlation_significant_params.P1_fragmentation|P2_repetition_consistency|all: -0.839
+- correlation_significant_params.P1_fragmentation|P9_direction_tuning|all: -0.500
+- correlation_significant_params.P1_fragmentation|P10_synergy_vaf1|all: 0.677
+- correlation_significant_params.P2_repetition_consistency|P9_direction_tuning|all: 0.619
+- correlation_significant_params.P2_repetition_consistency|P10_synergy_vaf1|all: -0.764
+- correlation_significant_params.P9_direction_tuning|P10_synergy_vaf1|all: -0.855
+- correlation_significant_params.P1_fragmentation|P2_repetition_consistency|healthy: -0.839
+- correlation_significant_params.P1_fragmentation|P9_direction_tuning|healthy: -0.566
+- correlation_significant_params.P1_fragmentation|P10_synergy_vaf1|healthy: 0.783
+- correlation_significant_params.P2_repetition_consistency|P9_direction_tuning|healthy: 0.580
+- correlation_significant_params.P2_repetition_consistency|P10_synergy_vaf1|healthy: -0.636
+- correlation_significant_params.P9_direction_tuning|P10_synergy_vaf1|healthy: -0.566
+- correlation_significant_params.P1_fragmentation|P2_repetition_consistency|stroke: -0.442
+- correlation_significant_params.P1_fragmentation|P9_direction_tuning|stroke: 0.236
+- correlation_significant_params.P1_fragmentation|P10_synergy_vaf1|stroke: -0.152
+- correlation_significant_params.P2_repetition_consistency|P9_direction_tuning|stroke: -0.042
+- correlation_significant_params.P2_repetition_consistency|P10_synergy_vaf1|stroke: -0.309
+- correlation_significant_params.P9_direction_tuning|P10_synergy_vaf1|stroke: -0.770
+- n_strong_pairs_all: 5
+- composite.auc: 0.933
+- composite.auc_ci_low: 0.800
+- composite.auc_ci_high: 1.000
+- composite.p_perm: 0.0015
+- composite.n_perm: 2000
+- composite.top_k: 3
+- composite.n_h: 12
+- composite.n_s: 10
+- composite_selection.P2_repetition_consistency: 1.000
+- composite_selection.P10_synergy_vaf1: 1.000
+- composite_selection.P9_direction_tuning: 0.909
+- composite_selection.P1_fragmentation: 0.091
+- composite_selection.P3_movement_duration: 0.000
+- composite_selection.P4_median_frequency: 0.000
+- composite_selection.P6_sample_entropy: 0.000
+- composite_selection.P5_kurtosis: 0.000
+- composite_selection.P8_antagonist_correlation: 0.000
+- composite_selection.P7_beta_coherence: 0.000
+- robustness_runs: exclude_flagged, main, no_rectify, threshold_high, threshold_low
+- robustness_same_list_all_runs: True
+- robustness_auc_max_change: 0.042
+- p6_sensitivity.missing_healthy: 36, 576
+- p6_sensitivity.missing_stroke: 26, 480
+- p6_sensitivity.full_targets_auc: 0.558
+- p6_sensitivity.full_targets_p: 0.668

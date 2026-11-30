@@ -93,7 +93,10 @@ Plan: Day 1 = stages 1-4 (on fake data in the cloud, then real data on the PC). 
     robustness, P6 sensitivity). Run `python -m src.evaluate --robustness` before `python -m src.evaluate`.
 
 ## 7. Report and presentation
-- [ ] `src/make_report_assets.py`: figures 1-5, tables 1-3, numbers.md
+- [x] `src/make_report_assets.py`: figures 1-5, tables 1-3, numbers.md
+  - Figures as PDF (LaTeX) + 300 dpi PNG (slides), each checked by eye; no figure/table numbers inside the
+    images or captions (LaTeX numbers them). Tables as .md and .tex (`\resizebox` needs graphicx).
+    numbers.md = every value of summary.json. Not test-compiled: no LaTeX on this PC.
 - [ ] BTP report written from `report/outline.md` (numbers only from report/generated/)
 - [ ] Slides (about 10) from the same figures
 - [ ] Limitations section: n = 22, no clinical scores, ages not reported, crosstalk,
