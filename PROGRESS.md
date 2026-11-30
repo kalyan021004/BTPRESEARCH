@@ -99,9 +99,10 @@ Plan: Day 1 = stages 1-4 (on fake data in the cloud, then real data on the PC). 
     numbers.md = every value of summary.json. Not test-compiled: no LaTeX on this PC.
 - [ ] BTP report written from `report/outline.md` (numbers only from report/generated/)
   - DRAFT complete (2026-11-30): report/main.tex + references.bib, all 7 sections + abstract. Open before
-    ticking: 16 \cite{TODO} to fill with checked references; title page (name, roll no., supervisor, date);
-    first compile (no LaTeX on this PC; a structural check found no errors).
-    Only 4 references, all checked in Crossref/DataCite. Numbers from numbers.md, except method settings
+    ticking: 11 \cite{TODO} still need a source (user finds them); title page fields (name, roll no.,
+    teammates, supervisor, department, date) are TODO; first compile (no LaTeX on this PC; structural check clean).
+    13 references in the .bib, all metadata checked in Crossref/DataCite; 12 cited (Hermens 2000 not cited:
+    nothing in the data description says the electrodes followed SENIAM). Numbers from numbers.md, except method settings
     (configs/base.yaml) and the earlier-project MVC finding (33 % vs 6 %, p = 0.007; CLAUDE.md).
 - [ ] Slides (about 10) from the same figures
 - [x] Limitations section: n = 22, no clinical scores, ages not reported, crosstalk,

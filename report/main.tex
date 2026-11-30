@@ -19,9 +19,11 @@
 \title{MVC-free statistical EMG parameters that separate post-stroke\\
        and healthy reaching\\[0.5em]
        \large B.Tech Project (BTP) Report}
-\author{TODO: student name, roll number\\
-        TODO: supervisor\\
-        IIIT Sri City}
+% TITLE PAGE: replace every TODO below (delete the teammate line if there is none).
+\author{TODO: full name \quad (Roll no.\ TODO)\\
+        Teammate(s): TODO\\[0.5em]
+        Supervisor: TODO: name and title\\[0.5em]
+        TODO: Department, IIIT Sri City}
 \date{TODO: submission date}
 
 \begin{document}
@@ -52,7 +54,7 @@ a basis for testing in larger and longitudinal datasets, not a finished clinical
 Stroke often leaves lasting weakness and poor control of the arm, which makes everyday reaching
 slow and effortful \cite{TODO}. Surface electromyography (EMG) records muscle activity
 non-invasively during such movements and is widely used to describe how muscle control changes
-after stroke \cite{TODO}.
+after stroke \citep[e.g.][]{clark2010merging,cheung2012synergy,israely2018synergies}.
 
 Most EMG comparisons between people express muscle activity as a percentage of a maximum
 voluntary contraction (\%MVC), recorded in a separate test where the person pushes as hard as they
@@ -165,7 +167,7 @@ direction of change in stroke, all fixed in advance. They are computed as follow
     maximum, so that similar activation levels are compared. The EMG is close to Gaussian when many
     motor units are active and becomes more peaked with fewer or more synchronised units
     \cite{TODO}.
-  \item[P6 Sample entropy] Sample entropy \cite{TODO} of the filtered EMG ($m = 2$,
+  \item[P6 Sample entropy] Sample entropy \cite{richman2000sampen} of the filtered EMG ($m = 2$,
     $r = 0.2 \times$ the window's standard deviation, Chebyshev distance) in 0.25\,s windows,
     selected as for P5. It measures how irregular the signal is. The implementation was checked
     against a direct loop and gives about 2.2 for white noise and close to 0 for a sine wave.
@@ -182,8 +184,9 @@ direction of change in stroke, all fixed in advance. They are computed as follow
     it needs no MVC.
   \item[P10 One-synergy VAF] The envelopes of all reaches are concatenated, averaged down to
     100\,Hz and each muscle is divided by its own maximum, giving a non-negative matrix $E$
-    (time $\times$ 8 muscles). A one-component non-negative matrix factorisation $E \approx WH$ is
-    fitted and scored with the uncentred variance accounted for,
+    (time $\times$ 8 muscles). A one-component non-negative matrix factorisation (NMF)
+    \cite{lee1999nmf}, a standard method for extracting muscle synergies
+    \cite{tresch2006matrix}, $E \approx WH$ is fitted and scored with the uncentred variance accounted for,
     \begin{equation}
       \mathrm{VAF}_1 = 1 - \frac{\lVert E - WH \rVert^2}{\lVert E \rVert^2}.
       \label{eq:vaf}
@@ -214,18 +217,21 @@ independent samples. With 22 subjects there is no train/test split; group statis
 subjects, and the only fitted model (the composite score) uses leave-one-subject-out validation.
 
 \paragraph{Group comparison.} Each primary parameter was compared between groups with a two-sided
-Mann--Whitney U test, and the ten $p$-values were corrected with the Benjamini--Hochberg false
-discovery rate (FDR) procedure \cite{TODO}; a parameter is called significant when $q < 0.05$.
-Effect sizes are Cliff's delta and the equivalent AUC, the probability that a randomly chosen
+Mann--Whitney U test \cite{mann1947test}, and the ten $p$-values were corrected with the
+Benjamini--Hochberg false discovery rate (FDR) procedure \cite{benjamini1995fdr}; a parameter is
+called significant when $q < 0.05$.
+Effect sizes are Cliff's delta \cite{cliff1993dominance} and the equivalent AUC, the probability that a randomly chosen
 stroke value is higher than a randomly chosen healthy value (0.5 means no difference; values below
 0.5 mean lower in stroke). Both have 95\,\% bootstrap confidence intervals (5000 resamples of
-subjects within each group). A secondary table repeats the comparison per muscle or pair, with its
+subjects within each group). Hedges' $g$ \cite{hedges1981distribution} is also computed and
+saved with the results, but because it assumes roughly normal data it is not used for
+interpretation. A secondary table repeats the comparison per muscle or pair, with its
 own FDR correction.
 
 \paragraph{Reliability.} Each parameter was recomputed separately on directions 1, 3, 5 and on
 directions 2, 4, 6. Agreement between the two halves across subjects was measured with the
 intraclass correlation ICC(3,1) in each group, rated poor ($<0.5$), moderate, good ($\geq 0.75$) or
-excellent ($\geq 0.9$) \cite{TODO}, together with the minimal detectable change
+excellent ($\geq 0.9$) \cite{koo2016icc}, together with the minimal detectable change
 $\mathrm{MDC}_{95} = 1.96\sqrt{2}\,\mathrm{SEM}$.
 
 \paragraph{Redundancy.} Spearman correlations between the ten parameters were computed over all
