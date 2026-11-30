@@ -447,7 +447,47 @@ simple assessment, one parameter from each of the two aspects (for example P2 fo
 coordination) may therefore be enough, but this needs testing in new data.
 
 
-% SECTION 6 LIMITATIONS
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+  \item \textbf{Small sample.} With 12 healthy people and 10 patients, only large differences can be
+        detected, the confidence intervals are wide, and correlations within each group are
+        uncertain. The results need confirmation in an independent dataset; the composite score in
+        particular was developed and evaluated on the same 22 subjects, even though selection was
+        done inside each fold.
+  \item \textbf{No clinical scores.} The dataset has no per-patient clinical scale (for example the
+        Fugl-Meyer assessment), so we cannot tell whether the parameters track how impaired a
+        patient is. The dataset authors describe the patients as mildly impaired
+        \cite{israely2018synergies}, so the results may not carry over to more severe impairment.
+  \item \textbf{Unknown age matching.} The ages of the healthy participants are not reported with
+        the data, so age differences between the groups cannot be ruled out.
+  \item \textbf{Reach detection.} The detection rule gave six reaches instead of five in 5 of 189
+        files, all from two patients. Three of these are reaches split by a short dip in
+        activity, which may partly reflect real fragmentation of the movement rather than only a
+        detection error. The conclusions did not change when these files were excluded or the
+        threshold was changed.
+  \item \textbf{Fragmentation and duration overlap.} P1 is strongly correlated with movement
+        duration, so it cannot be fully separated from slower movement.
+  \item \textbf{Crosstalk.} Surface electrodes over neighbouring muscles, such as the three deltoid
+        heads, pick up some of each other's signal, which raises the coherence between them
+        \cite{TODO}. This affects P7 and, to a lesser degree, the synergy and correlation measures.
+  \item \textbf{Dynamic contractions.} Median frequency and other spectral measures also change
+        with force and muscle length during movement \cite{TODO}, which adds variability that is not
+        related to stroke.
+  \item \textbf{Reliability design.} The split-half reliability compares different reach directions
+        recorded in the same session. It is not test--retest reliability across days, and for P9 each
+        half contains only three directions.
+  \item \textbf{Missing windows for P6.} Some muscle--direction combinations had no window that met
+        the activation criterion for sample entropy. This happened about equally often in both
+        groups, and excluding these values did not change the result.
+  \item \textbf{Exploratory comparison.} The centred-VAF analysis was added after the main results
+        were known, to allow a comparison with \cite{israely2018synergies}. It is reported as
+        exploratory and outside the corrected family of tests.
+  \item \textbf{Directions.} Only the six directions done by every participant were used, so the
+        results describe part of the reaching workspace.
+\end{itemize}
+
 
 % SECTION 7 CONCLUSION
 
