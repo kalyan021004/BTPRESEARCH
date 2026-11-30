@@ -98,9 +98,16 @@ Plan: Day 1 = stages 1-4 (on fake data in the cloud, then real data on the PC). 
     images or captions (LaTeX numbers them). Tables as .md and .tex (`\resizebox` needs graphicx).
     numbers.md = every value of summary.json. Not test-compiled: no LaTeX on this PC.
 - [ ] BTP report written from `report/outline.md` (numbers only from report/generated/)
+  - DRAFT complete (2026-11-30): report/main.tex + references.bib, all 7 sections + abstract. Open before
+    ticking: 16 \cite{TODO} to fill with checked references; title page (name, roll no., supervisor, date);
+    first compile (no LaTeX on this PC; a structural check found no errors).
+    Only 4 references, all checked in Crossref/DataCite. Numbers from numbers.md, except method settings
+    (configs/base.yaml) and the earlier-project MVC finding (33 % vs 6 %, p = 0.007; CLAUDE.md).
 - [ ] Slides (about 10) from the same figures
-- [ ] Limitations section: n = 22, no clinical scores, ages not reported, crosstalk,
+- [x] Limitations section: n = 22, no clinical scores, ages not reported, crosstalk,
       split reaches in flagged files may partly reflect real fragmentation
+  - In report/main.tex section 6, plus: mild impairment, reliability design, P1-duration overlap,
+    P6 missing windows, exploratory centred VAF, directions 1-6 only.
 
 ## Findings for the report (interpretation, 2026-11-30)
 Numbers here are for orientation only. In the report and slides, quote them from report/generated/numbers.md
