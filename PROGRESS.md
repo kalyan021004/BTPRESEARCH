@@ -99,11 +99,11 @@ Plan: Day 1 = stages 1-4 (on fake data in the cloud, then real data on the PC). 
     numbers.md = every value of summary.json. Not test-compiled: no LaTeX on this PC.
 - [ ] BTP report written from `report/outline.md` (numbers only from report/generated/)
   - DRAFT complete (2026-11-30): report/main.tex + references.bib, all 7 sections + abstract. Open before
-    ticking: 11 \cite{TODO} still need a source (user finds them); title page fields (name, roll no.,
-    teammates, supervisor, department, date) are TODO; first compile (no LaTeX on this PC; structural check clean).
-    13 references in the .bib, all metadata checked in Crossref/DataCite; 12 cited (Hermens 2000 not cited:
-    nothing in the data description says the electrodes followed SENIAM). Numbers from numbers.md, except method settings
-    (configs/base.yaml) and the earlier-project MVC finding (33 % vs 6 %, p = 0.007; CLAUDE.md).
+    ticking: 2 \cite{TODO} for the earlier project report (intro lines 67, 71; details not yet given);
+    title page fields are TODO; first compile (no LaTeX on this PC; structural check clean).
+    24 references in the .bib, metadata checked in Crossref/DataCite; sentences reworded to what the
+    abstracts show (Langhorne 2009 and Grosse 2002: no abstract available, cited on their titles).
+    Hermens 2000 is in the .bib but not cited (no source says the electrodes followed SENIAM).
 - [ ] Slides (about 10) from the same figures
 - [x] Limitations section: n = 22, no clinical scores, ages not reported, crosstalk,
       split reaches in flagged files may partly reflect real fragmentation

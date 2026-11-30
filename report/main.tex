@@ -51,14 +51,16 @@ a basis for testing in larger and longitudinal datasets, not a finished clinical
 \section{Introduction}
 \label{sec:intro}
 
-Stroke often leaves lasting weakness and poor control of the arm, which makes everyday reaching
-slow and effortful \cite{TODO}. Surface electromyography (EMG) records muscle activity
+Stroke often leaves motor impairment of the arm, and recovery of arm function is often
+incomplete \cite{langhorne2009motor}. Surface electromyography (EMG) records muscle activity
 non-invasively during such movements and is widely used to describe how muscle control changes
 after stroke \citep[e.g.][]{clark2010merging,cheung2012synergy,israely2018synergies}.
 
-Most EMG comparisons between people express muscle activity as a percentage of a maximum
-voluntary contraction (\%MVC), recorded in a separate test where the person pushes as hard as they
-can \cite{TODO}. After a stroke this reference is questionable, because a weak or poorly controlled
+To compare EMG amplitude between people, it is commonly normalised to a maximum voluntary
+contraction (\%MVC), recorded in a separate test where the person pushes as hard as they can; this
+is the reference endorsed for healthy participants, although even then it does not guarantee a
+true measure of how active a muscle is relative to its maximal capacity
+\cite{burden2010normalize,besomi2020cede}. After a stroke this reference is questionable, because a weak or poorly controlled
 muscle may not reach its true maximum in the test. Our earlier analysis of the same dataset showed
 this directly: during ordinary reaching, muscle activity exceeded the recorded ``maximum'' in 33\,\%
 of stroke muscle values but only 6\,\% of healthy ones ($p = 0.007$; earlier project report
@@ -164,17 +166,20 @@ direction of change in stroke, all fixed in advance. They are computed as follow
     power in half.
   \item[P5 Amplitude kurtosis] Excess kurtosis of the filtered EMG in non-overlapping 0.1\,s
     windows, using only windows whose mean envelope is at least 50\,\% of that reach's envelope
-    maximum, so that similar activation levels are compared. The EMG is close to Gaussian when many
-    motor units are active and becomes more peaked with fewer or more synchronised units
-    \cite{TODO}.
+    maximum, so that similar activation levels are compared. In isometric contractions, the EMG
+    amplitude distribution is more peaked than a Gaussian (super-Gaussian) at low contraction
+    levels and tends towards a Gaussian as contraction force increases
+    \cite{nazarpour2013note}.
   \item[P6 Sample entropy] Sample entropy \cite{richman2000sampen} of the filtered EMG ($m = 2$,
     $r = 0.2 \times$ the window's standard deviation, Chebyshev distance) in 0.25\,s windows,
     selected as for P5. It measures how irregular the signal is. The implementation was checked
     against a direct loop and gives about 2.2 for white noise and close to 0 for a sine wave.
   \item[P7 Intermuscular beta coherence] For each of the 28 muscle pairs, auto- and cross-spectra
     of the rectified EMG (512-sample Welch segments) are summed over all reaches of all directions,
-    and the magnitude-squared coherence is averaged over 15--30\,Hz. It reflects a shared
-    beta-band drive to two muscles \cite{TODO}.
+    and the magnitude-squared coherence is averaged over 15--30\,Hz (beta band).
+    Intermuscular coherence is used as an index of common input to two muscles
+    \cite{grosse2002frequency}, although this use has methodological limitations, including the
+    debated effect of rectification \cite{farina2014update}.
   \item[P8 Agonist--antagonist envelope correlation] Pearson correlation between the envelopes of
     biceps and triceps, and of anterior and posterior deltoid, within each reach. It is an MVC-free
     measure of co-activation: do opposing muscles rise and fall together?
@@ -444,10 +449,13 @@ directions, ours only how much each muscle's amplitude changes. So the agreement
 not show, a common underlying change in direction-specific control.
 
 \subsection{Parameters that did not differ}
-Median frequency, kurtosis and sample entropy are often linked to changes in motor-unit
-recruitment after stroke \cite{TODO}. We found no group difference in any of them. Possible
-reasons are that reaching is a dynamic, moderate-effort task in which these measures also change
-with force and movement \cite{TODO}; that our patients may have been mildly impaired, as the
+Abnormal sample entropy of the surface EMG has been reported after stroke, in isometric elbow
+flexion of the biceps, with values abnormally increased in some paretic muscles and abnormally
+decreased in others \cite{tang2018sampen}. We found no group difference in sample entropy, nor in
+median frequency or kurtosis. Possible reasons are that reaching is a dynamic task, and the surface
+EMG in dynamic contractions must be interpreted with caution \cite{farina2006dynamic}; that
+abnormalities in both directions, as reported in \cite{tang2018sampen}, may partly cancel in a
+group mean; that our patients may have been mildly impaired, as the
 dataset authors describe them \cite{israely2018synergies}; and the small sample. Sample entropy,
 expected to be lower in stroke, was non-significantly higher, and this did not change when only
 fully available muscle values were used. Beta coherence was not significant with or without
@@ -493,11 +501,14 @@ coordination) may therefore be enough, but this needs testing in new data.
   \item \textbf{Fragmentation and duration overlap.} P1 is strongly correlated with movement
         duration, so it cannot be fully separated from slower movement.
   \item \textbf{Crosstalk.} Surface electrodes over neighbouring muscles, such as the three deltoid
-        heads, pick up some of each other's signal, which raises the coherence between them
-        \cite{TODO}. This affects P7 and, to a lesser degree, the synergy and correlation measures.
-  \item \textbf{Dynamic contractions.} Median frequency and other spectral measures also change
-        with force and muscle length during movement \cite{TODO}, which adds variability that is not
-        related to stroke.
+        heads, pick up some of each other's signal (crosstalk). Crosstalk can lead to overestimation of
+        muscle activity and of intermuscular correlation \cite{germer2021crosstalk}, which may affect
+        the envelope correlation (P8) and the one-synergy VAF (P10). By the same mechanism it
+        may also raise coherence (P7), although that study did not test coherence.
+  \item \textbf{Dynamic contractions.} Amplitude and spectral measures such as median frequency
+        are harder to interpret in dynamic contractions than in isometric ones
+        \cite{farina2006dynamic}, and the surface EMG in general gives only an indirect view of
+        the neural control strategy \cite{farina2004extraction}.
   \item \textbf{Reliability design.} The split-half reliability compares different reach directions
         recorded in the same session. It is not test--retest reliability across days, and for P9 each
         half contains only three directions.
@@ -527,8 +538,12 @@ not differ.
 
 Next steps:
 \begin{itemize}
-  \item Test the four parameters on independent and longitudinal data, for example from the
-        PhysioMio project \cite{TODO}, to see whether they change as patients recover.
+  \item Test the parameters on independent and longitudinal data to see whether they change as
+        patients recover. One option is the PhysioMio dataset \cite{ilg2026physiomio}: forearm
+        HD-sEMG of 16 hand gestures from 48 stroke patients, recorded in about three sessions
+        during inpatient rehabilitation, with the healthy arm as a reference. Because it records
+        hand gestures, not reaching in several directions, only parameters that do not depend on
+        reach direction (such as P1, P2 and P10) could be transferred.
   \item Relate them to clinical scores such as the Fugl-Meyer assessment, which this dataset does
         not include.
   \item Separate fragmentation from movement duration, for example by normalising the burst count
