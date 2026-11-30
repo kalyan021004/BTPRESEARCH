@@ -129,6 +129,8 @@ excluded and with a lower and a higher threshold.
 Table~\ref{tab:table1_definitions} lists the ten primary parameters, their units and the expected
 direction of change in stroke, all fixed in advance. They are computed as follows.
 
+\input{generated/table1_definitions.tex}
+
 \begin{description}
   \item[P1 Activation fragmentation] Each muscle's envelope in each reach is low-pass filtered
     (zero-phase fourth-order Butterworth, 6\,Hz) and its peaks are counted, keeping peaks with a
@@ -232,7 +234,131 @@ directions in each group and repeated the P6 comparison using only muscle values
 six directions. Checks (i)--(v) were planned before the group comparison was run.
 
 
-% SECTION 4 RESULTS
+\section{Results}
+\label{sec:results}
+
+\subsection{Which parameters differ between the groups}
+Four of the ten primary parameters differed significantly between the 12 healthy people and the
+10 stroke patients after FDR correction (Table~\ref{tab:table2_group_comparison},
+Figures~\ref{fig:groups} and~\ref{fig:forest}). All four changed in the expected direction:
+\begin{itemize}
+  \item \textbf{P10 one-synergy VAF} was higher in stroke (median 0.886 vs 0.797;
+        AUC 0.958 [0.858, 1.000], $q = 0.0033$), the clearest separation of all parameters.
+  \item \textbf{P2 repetition consistency} was lower in stroke (median 0.438 vs 0.555;
+        AUC 0.100 [0.000, 0.258], $q = 0.0072$).
+  \item \textbf{P9 direction tuning depth} was lower in stroke (median 0.534 vs 0.810;
+        AUC 0.108 [0.000, 0.283], $q = 0.0072$).
+  \item \textbf{P1 activation fragmentation} was higher in stroke (median 3.221 vs 2.196 peaks per
+        movement; AUC 0.850 [0.658, 0.975], $q = 0.016$).
+\end{itemize}
+Movement duration (P3) was longer in stroke but just missed the corrected threshold
+(AUC 0.783 [0.550, 1.000], $q = 0.054$). The five signal-statistics and coupling parameters did not
+differ: kurtosis (P5, $q = 0.154$), agonist--antagonist correlation (P8, $q = 0.252$), beta
+coherence (P7, $q = 0.346$), sample entropy (P6, $q = 0.415$) and median frequency (P4,
+$q = 0.668$). Their confidence intervals for the AUC all include 0.5. Sample entropy was
+pre-specified as lower in stroke but was, non-significantly, slightly higher (AUC 0.617).
+
+In the secondary per-muscle analysis, 7 of the 80 muscle- or pair-level comparisons survived their
+own FDR correction. All 7 belong to the four significant parameters: P1 in anterior deltoid and
+triceps, P2 in anterior and medial deltoid, P9 in anterior deltoid and infraspinatus, and P10
+(a single whole-arm value).
+
+\input{generated/table2_group_comparison.tex}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_parameters_by_group.pdf}
+  \caption{The ten parameters for every subject (one dot each), healthy and stroke. Black bars are
+           group medians; * marks parameters significant after FDR correction. The AUC and $q$ of
+           each comparison are shown below each panel.}
+  \label{fig:groups}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{fig2_effect_forest.pdf}
+  \caption{Group separation for each parameter: AUC with 95\,\% bootstrap confidence interval,
+           sorted by strength of separation. Filled markers are significant after FDR correction.
+           AUC below 0.5 means lower in stroke; above 0.5, higher in stroke.}
+  \label{fig:forest}
+\end{figure}
+
+\paragraph{Exploratory centred VAF.} Scored with the centred VAF of
+Eq.~\eqref{eq:vafc}, the one-synergy fit was still higher in stroke, but the separation was weaker
+(median 0.397 vs 0.320; AUC 0.767 [0.533, 0.950], unadjusted $p = 0.038$, not part of the corrected
+family). The two versions agreed closely within the stroke group (Spearman $\rho = 0.721$) but not
+within the healthy group ($\rho = -0.007$).
+
+\subsection{Robustness}
+The list of significant parameters was exactly the same in all five runs: the main analysis, the
+lower and higher reach-detection thresholds, coherence without rectification, and the analysis
+without the five flagged files. Across these runs no parameter's AUC changed by more than 0.042.
+
+Sample entropy had directions with no usable window about equally often in both groups
+(36 of 576 muscle--direction values in healthy people, 26 of 480 in stroke). Using only muscle values
+available for all six directions, P6 still did not differ (AUC 0.558, $p = 0.668$), so the missing
+directions do not explain the null result.
+
+\subsection{Reliability}
+All parameters showed at least moderate split-half reliability in both groups
+(Table~\ref{tab:table3_reliability}, Figure~\ref{fig:reliability}). Among the four significant
+parameters, fragmentation (P1) was excellent (ICC 0.970 healthy, 0.948 stroke), repetition
+consistency (P2) good (0.893, 0.894) and one-synergy VAF (P10) good (0.871, 0.852). Direction tuning
+(P9) was the least reliable parameter (0.660 healthy, 0.759 stroke), partly by design: each half
+contains only three of the six directions, so its range of directions is smaller. Sample entropy
+was moderate in healthy people (0.735) and excellent in stroke (0.943). Because the two halves are
+different reach directions, these ICCs describe consistency across directions, not test--retest
+reliability on different days.
+
+\input{generated/table3_reliability.tex}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig4_reliability.pdf}
+  \caption{Split-half reliability, ICC(3,1) between directions 1, 3, 5 and 2, 4, 6, in each group.
+           Dotted lines mark the moderate, good and excellent thresholds.}
+  \label{fig:reliability}
+\end{figure}
+
+\subsection{Do the four parameters measure the same thing?}
+The four significant parameters are correlated, but in two pairs rather than as one block
+(Figure~\ref{fig:correlation}; Spearman $\rho$ given as all subjects / healthy / stroke):
+\begin{itemize}
+  \item \textbf{Timing pair, P1 and P2:} $\rho = -0.839$ / $-0.839$ / $-0.442$. More fragmented
+        activation goes with less repeatable activation.
+  \item \textbf{Coordination pair, P9 and P10:} $\rho = -0.855$ / $-0.566$ / $-0.770$. Less
+        direction-specific tuning goes with more activity explained by one muscle synergy.
+  \item \textbf{Between the pairs} the correlations are weaker and change sign between groups, for
+        example P1--P9: $-0.500$ / $-0.566$ / $0.236$, and P2--P10: $-0.764$ / $-0.636$ / $-0.309$.
+\end{itemize}
+P1 is also strongly correlated with movement duration (P3; $\rho = 0.896$ / $0.846$ / $0.927$), so
+part of what P1 measures is simply that slower reaches contain more bursts. Overall, the pattern
+suggests two partly independent aspects of impaired control, each measured by two correlated
+parameters. With only 10 stroke subjects, the within-group correlations are uncertain.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_correlation.pdf}
+  \caption{Spearman correlation between the ten parameters over all subjects (left) and within
+           each group (middle, right). Bold white values have $|\rho| \geq 0.7$.}
+  \label{fig:correlation}
+\end{figure}
+
+\subsection{Composite score}
+The leave-one-subject-out composite separated the groups well (AUC 0.933 [0.800, 1.000];
+permutation $p = 0.0015$ from 2000 label shuffles; Figure~\ref{fig:roc}). It was not better than
+P10 alone (AUC 0.958). Selection inside the folds was very stable and confirms the redundancy
+above: P2 and P10 were chosen in every fold (fraction 1.000), P9 in a fraction of 0.909 of folds,
+and P1 in only 0.091, because P2 already carries most of its information.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.55\textwidth]{fig5_composite_roc.pdf}
+  \caption{ROC curve of the leave-one-subject-out composite score (top three parameters chosen
+           inside each fold), compared with P10 alone and with chance.}
+  \label{fig:roc}
+\end{figure}
+
 
 % SECTION 5 DISCUSSION
 
