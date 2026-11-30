@@ -79,6 +79,7 @@ H_1,healthy,P9_direction_tuning,INF,0.3786358704236322,1,6
 H_1,healthy,P9_direction_tuning,BIC,0.24727531447506848,1,6
 H_1,healthy,P9_direction_tuning,TRI,0.9479686660926568,1,6
 H_1,healthy,P10_synergy_vaf1,ALL,0.6884872984198609,1,5238
+H_1,healthy,exploratory_vaf1_centred,ALL,0.2835432047105839,1,5238
 H_2,healthy,P1_fragmentation,TRAP,4.1000000000000005,6,30
 H_2,healthy,P1_fragmentation,AD,2.1666666666666665,6,30
 H_2,healthy,P1_fragmentation,MD,2.3666666666666667,6,30
@@ -159,6 +160,7 @@ H_2,healthy,P9_direction_tuning,INF,0.4308211156656433,1,6
 H_2,healthy,P9_direction_tuning,BIC,0.28234521076782865,1,6
 H_2,healthy,P9_direction_tuning,TRI,0.42720871043257147,1,6
 H_2,healthy,P10_synergy_vaf1,ALL,0.81845988297002,1,6886
+H_2,healthy,exploratory_vaf1_centred,ALL,0.36621723080650603,1,6886
 H_3,healthy,P1_fragmentation,TRAP,3.9,6,30
 H_3,healthy,P1_fragmentation,AD,2.9,6,30
 H_3,healthy,P1_fragmentation,MD,2.966666666666667,6,30
@@ -239,6 +241,7 @@ H_3,healthy,P9_direction_tuning,INF,0.2542436345900446,1,6
 H_3,healthy,P9_direction_tuning,BIC,0.40494875979351547,1,6
 H_3,healthy,P9_direction_tuning,TRI,1.04754070997783,1,6
 H_3,healthy,P10_synergy_vaf1,ALL,0.8419821391325488,1,6971
+H_3,healthy,exploratory_vaf1_centred,ALL,0.27650707824501863,1,6971
 H_4,healthy,P1_fragmentation,TRAP,2.2666666666666666,6,30
 H_4,healthy,P1_fragmentation,AD,1.6666666666666667,6,30
 H_4,healthy,P1_fragmentation,MD,1.8666666666666665,6,30
@@ -319,6 +322,7 @@ H_4,healthy,P9_direction_tuning,INF,0.30052625591008975,1,6
 H_4,healthy,P9_direction_tuning,BIC,0.22735218931638643,1,6
 H_4,healthy,P9_direction_tuning,TRI,0.9590412239044407,1,6
 H_4,healthy,P10_synergy_vaf1,ALL,0.7866915908208157,1,5537
+H_4,healthy,exploratory_vaf1_centred,ALL,0.3637181558003397,1,5537
 H_5,healthy,P1_fragmentation,TRAP,2.8666666666666667,6,30
 H_5,healthy,P1_fragmentation,AD,1.6666666666666667,6,30
 H_5,healthy,P1_fragmentation,MD,1.5333333333333332,6,30
@@ -399,6 +403,7 @@ H_5,healthy,P9_direction_tuning,INF,0.29766168796806397,1,6
 H_5,healthy,P9_direction_tuning,BIC,0.4170650014072716,1,6
 H_5,healthy,P9_direction_tuning,TRI,0.5200141912287896,1,6
 H_5,healthy,P10_synergy_vaf1,ALL,0.7346350158845167,1,6208
+H_5,healthy,exploratory_vaf1_centred,ALL,0.19631067528966817,1,6208
 H_6,healthy,P1_fragmentation,TRAP,2.1999999999999997,6,30
 H_6,healthy,P1_fragmentation,AD,1.4666666666666668,6,30
 H_6,healthy,P1_fragmentation,MD,1.2666666666666666,6,30
@@ -479,6 +484,7 @@ H_6,healthy,P9_direction_tuning,INF,0.3015706498870209,1,6
 H_6,healthy,P9_direction_tuning,BIC,0.6434501281014486,1,6
 H_6,healthy,P9_direction_tuning,TRI,0.22887438131787813,1,6
 H_6,healthy,P10_synergy_vaf1,ALL,0.7523447736765231,1,5314
+H_6,healthy,exploratory_vaf1_centred,ALL,0.32617955446150193,1,5314
 H_7,healthy,P1_fragmentation,TRAP,2.6666666666666665,6,30
 H_7,healthy,P1_fragmentation,AD,1.8666666666666665,6,30
 H_7,healthy,P1_fragmentation,MD,2.0,6,30
@@ -559,6 +565,7 @@ H_7,healthy,P9_direction_tuning,INF,0.4757401745077787,1,6
 H_7,healthy,P9_direction_tuning,BIC,0.4738089694530631,1,6
 H_7,healthy,P9_direction_tuning,TRI,0.829294295122377,1,6
 H_7,healthy,P10_synergy_vaf1,ALL,0.7973317797913804,1,4975
+H_7,healthy,exploratory_vaf1_centred,ALL,0.4582641941743013,1,4975
 H_8,healthy,P1_fragmentation,TRAP,3.533333333333333,6,30
 H_8,healthy,P1_fragmentation,AD,2.5333333333333337,6,30
 H_8,healthy,P1_fragmentation,MD,3.1333333333333333,6,30
@@ -639,6 +646,7 @@ H_8,healthy,P9_direction_tuning,INF,0.6594938229606598,1,6
 H_8,healthy,P9_direction_tuning,BIC,0.2813164754918866,1,6
 H_8,healthy,P9_direction_tuning,TRI,0.932999079618811,1,6
 H_8,healthy,P10_synergy_vaf1,ALL,0.8122030382269262,1,6676
+H_8,healthy,exploratory_vaf1_centred,ALL,0.3729703472010609,1,6676
 H_9,healthy,P1_fragmentation,TRAP,3.1333333333333333,6,30
 H_9,healthy,P1_fragmentation,AD,2.733333333333333,6,30
 H_9,healthy,P1_fragmentation,MD,2.533333333333333,6,30
@@ -719,6 +727,7 @@ H_9,healthy,P9_direction_tuning,INF,0.4541404551155822,1,6
 H_9,healthy,P9_direction_tuning,BIC,0.25785726934857517,1,6
 H_9,healthy,P9_direction_tuning,TRI,0.8023759334111281,1,6
 H_9,healthy,P10_synergy_vaf1,ALL,0.8200020427129757,1,6654
+H_9,healthy,exploratory_vaf1_centred,ALL,0.24373986273732295,1,6654
 H_10,healthy,P1_fragmentation,TRAP,3.6,6,30
 H_10,healthy,P1_fragmentation,AD,1.6666666666666667,6,30
 H_10,healthy,P1_fragmentation,MD,1.7999999999999998,6,30
@@ -799,6 +808,7 @@ H_10,healthy,P9_direction_tuning,INF,0.33700418463292703,1,6
 H_10,healthy,P9_direction_tuning,BIC,0.46141706953448,1,6
 H_10,healthy,P9_direction_tuning,TRI,0.9576907214521475,1,6
 H_10,healthy,P10_synergy_vaf1,ALL,0.7970765988107845,1,6343
+H_10,healthy,exploratory_vaf1_centred,ALL,0.3147652942565494,1,6343
 H_11,healthy,P1_fragmentation,TRAP,2.1,6,30
 H_11,healthy,P1_fragmentation,AD,2.466666666666667,6,30
 H_11,healthy,P1_fragmentation,MD,1.8,6,30
@@ -879,6 +889,7 @@ H_11,healthy,P9_direction_tuning,INF,0.5860488067189675,1,6
 H_11,healthy,P9_direction_tuning,BIC,0.3675953188642111,1,6
 H_11,healthy,P9_direction_tuning,TRI,0.6370681915987693,1,6
 H_11,healthy,P10_synergy_vaf1,ALL,0.8078162883722789,1,6840
+H_11,healthy,exploratory_vaf1_centred,ALL,0.2708018537511844,1,6840
 H_12,healthy,P1_fragmentation,TRAP,2.4,6,30
 H_12,healthy,P1_fragmentation,AD,1.9666666666666668,6,30
 H_12,healthy,P1_fragmentation,MD,1.1666666666666667,6,30
@@ -959,6 +970,7 @@ H_12,healthy,P9_direction_tuning,INF,0.5354892171781073,1,6
 H_12,healthy,P9_direction_tuning,BIC,0.6427860675309348,1,6
 H_12,healthy,P9_direction_tuning,TRI,1.0321036229652452,1,6
 H_12,healthy,P10_synergy_vaf1,ALL,0.7600199357956081,1,4350
+H_12,healthy,exploratory_vaf1_centred,ALL,0.4121825877724018,1,4350
 S_1,stroke,P1_fragmentation,TRAP,2.533333333333333,6,30
 S_1,stroke,P1_fragmentation,AD,2.2666666666666666,6,30
 S_1,stroke,P1_fragmentation,MD,2.1666666666666665,6,30
@@ -1039,6 +1051,7 @@ S_1,stroke,P9_direction_tuning,INF,0.1976856776417057,1,6
 S_1,stroke,P9_direction_tuning,BIC,0.28591116438796044,1,6
 S_1,stroke,P9_direction_tuning,TRI,0.5893191689768561,1,6
 S_1,stroke,P10_synergy_vaf1,ALL,0.8671168606810212,1,5242
+S_1,stroke,exploratory_vaf1_centred,ALL,0.4943318968073118,1,5242
 S_2,stroke,P1_fragmentation,TRAP,4.266666666666667,6,30
 S_2,stroke,P1_fragmentation,AD,3.533333333333333,6,30
 S_2,stroke,P1_fragmentation,MD,2.966666666666667,6,30
@@ -1119,6 +1132,7 @@ S_2,stroke,P9_direction_tuning,INF,0.28227897736547986,1,6
 S_2,stroke,P9_direction_tuning,BIC,0.1871244871843206,1,6
 S_2,stroke,P9_direction_tuning,TRI,1.053962235826602,1,6
 S_2,stroke,P10_synergy_vaf1,ALL,0.884818031559393,1,7624
+S_2,stroke,exploratory_vaf1_centred,ALL,0.3310565203803343,1,7624
 S_3,stroke,P1_fragmentation,TRAP,1.9666666666666668,6,30
 S_3,stroke,P1_fragmentation,AD,2.4,6,30
 S_3,stroke,P1_fragmentation,MD,2.9333333333333336,6,30
@@ -1199,6 +1213,7 @@ S_3,stroke,P9_direction_tuning,INF,0.2847722541391765,1,6
 S_3,stroke,P9_direction_tuning,BIC,0.28731014175130576,1,6
 S_3,stroke,P9_direction_tuning,TRI,0.29478581706429585,1,6
 S_3,stroke,P10_synergy_vaf1,ALL,0.9155466250899063,1,5175
+S_3,stroke,exploratory_vaf1_centred,ALL,0.5226085378606158,1,5175
 S_4,stroke,P1_fragmentation,TRAP,5.566666666666666,6,30
 S_4,stroke,P1_fragmentation,AD,5.0,6,30
 S_4,stroke,P1_fragmentation,MD,4.8,6,30
@@ -1279,6 +1294,7 @@ S_4,stroke,P9_direction_tuning,INF,0.15241300794519613,1,6
 S_4,stroke,P9_direction_tuning,BIC,0.3985499578938339,1,6
 S_4,stroke,P9_direction_tuning,TRI,0.7857602300695888,1,6
 S_4,stroke,P10_synergy_vaf1,ALL,0.8870078743535447,1,14316
+S_4,stroke,exploratory_vaf1_centred,ALL,0.37496877040442833,1,14316
 S_5,stroke,P1_fragmentation,TRAP,2.8666666666666667,6,30
 S_5,stroke,P1_fragmentation,AD,2.8666666666666667,6,30
 S_5,stroke,P1_fragmentation,MD,1.7333333333333334,6,30
@@ -1359,6 +1375,7 @@ S_5,stroke,P9_direction_tuning,INF,0.2943002413171223,1,6
 S_5,stroke,P9_direction_tuning,BIC,0.3561976250368564,1,6
 S_5,stroke,P9_direction_tuning,TRI,0.8944146129622265,1,6
 S_5,stroke,P10_synergy_vaf1,ALL,0.8795040724103703,1,5749
+S_5,stroke,exploratory_vaf1_centred,ALL,0.4031642947167643,1,5749
 S_6,stroke,P1_fragmentation,TRAP,3.9,6,30
 S_6,stroke,P1_fragmentation,AD,2.066666666666667,6,30
 S_6,stroke,P1_fragmentation,MD,2.5,6,30
@@ -1439,6 +1456,7 @@ S_6,stroke,P9_direction_tuning,INF,0.22081271039106629,1,6
 S_6,stroke,P9_direction_tuning,BIC,0.16264857286492054,1,6
 S_6,stroke,P9_direction_tuning,TRI,0.5356718169279219,1,6
 S_6,stroke,P10_synergy_vaf1,ALL,0.8239565532974624,1,7428
+S_6,stroke,exploratory_vaf1_centred,ALL,0.2657773200658158,1,7428
 S_10,stroke,P1_fragmentation,TRAP,3.5,6,30
 S_10,stroke,P1_fragmentation,AD,3.3333333333333335,6,30
 S_10,stroke,P1_fragmentation,MD,2.733333333333333,6,30
@@ -1519,6 +1537,7 @@ S_10,stroke,P9_direction_tuning,INF,0.299939545109761,1,6
 S_10,stroke,P9_direction_tuning,BIC,0.7126644370465107,1,6
 S_10,stroke,P9_direction_tuning,TRI,0.628986157469316,1,6
 S_10,stroke,P10_synergy_vaf1,ALL,0.9090867803816395,1,7764
+S_10,stroke,exploratory_vaf1_centred,ALL,0.5361355057690461,1,7764
 S_11,stroke,P1_fragmentation,TRAP,5.5,6,30
 S_11,stroke,P1_fragmentation,AD,3.6,6,30
 S_11,stroke,P1_fragmentation,MD,3.3333333333333335,6,30
@@ -1599,6 +1618,7 @@ S_11,stroke,P9_direction_tuning,INF,0.19794779804986706,1,6
 S_11,stroke,P9_direction_tuning,BIC,0.20903348180531847,1,6
 S_11,stroke,P9_direction_tuning,TRI,0.8317748735577255,1,6
 S_11,stroke,P10_synergy_vaf1,ALL,0.8119740811446845,1,9059
+S_11,stroke,exploratory_vaf1_centred,ALL,0.2849727890604238,1,9059
 S_12,stroke,P1_fragmentation,TRAP,3.961111111111111,6,32
 S_12,stroke,P1_fragmentation,AD,3.227777777777778,6,32
 S_12,stroke,P1_fragmentation,MD,3.038888888888889,6,32
@@ -1679,6 +1699,7 @@ S_12,stroke,P9_direction_tuning,INF,0.4650293586251045,1,6
 S_12,stroke,P9_direction_tuning,BIC,0.48503974822769313,1,6
 S_12,stroke,P9_direction_tuning,TRI,0.2280213864915278,1,6
 S_12,stroke,P10_synergy_vaf1,ALL,0.8896835188566278,1,9504
+S_12,stroke,exploratory_vaf1_centred,ALL,0.39016192942932326,1,9504
 S_13,stroke,P1_fragmentation,TRAP,4.177777777777778,6,33
 S_13,stroke,P1_fragmentation,AD,4.133333333333333,6,33
 S_13,stroke,P1_fragmentation,MD,4.461111111111111,6,33
@@ -1759,3 +1780,4 @@ S_13,stroke,P9_direction_tuning,INF,0.2761015421887455,1,6
 S_13,stroke,P9_direction_tuning,BIC,0.28389198060396637,1,6
 S_13,stroke,P9_direction_tuning,TRI,0.8959103159354357,1,6
 S_13,stroke,P10_synergy_vaf1,ALL,0.9062074092003592,1,10721
+S_13,stroke,exploratory_vaf1_centred,ALL,0.4716668941153702,1,10721

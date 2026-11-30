@@ -33,8 +33,9 @@ Every number comes from `report/generated/` (tables + `numbers.md`). Never type 
 
 ## Verified references (add only after checking)
 - Israely S, Leisman G, Carmeli E. EMG datasets from hand-reaching movements... Mendeley Data, 2019. DOI 10.17632/f4hh43nd78.2
-- Israely S, Leisman G, et al. Muscle synergies control during hand-reaching tasks in multiple
-  directions post-stroke. Front Comput Neurosci 2018;12:10. (Check the full author list.)
+- Israely S, Leisman G, Machluf CC, Carmeli E. Muscle synergies control during hand-reaching tasks in
+  multiple directions post-stroke. Front Comput Neurosci 2018;12:10. (Author list checked 2026-11-30.)
+  VAF eq. 2 is centred; MVC-normalised EMG; 4 synergies chosen; VAF lower in stroke, not significant.
 - Fang Y et al. Functional corticomuscular connection during reaching is weakened following stroke.
   Clin Neurophysiol 2009;120(5):994-1002. (EEG-EMG coherence, not intermuscular.)
 - Hu X, Suresh AK, Rymer WZ, Suresh NL. Assessing altered motor unit recruitment patterns in paretic

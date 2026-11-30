@@ -74,12 +74,23 @@ Plan: Day 1 = stages 1-4 (on fake data in the cloud, then real data on the PC). 
   - `python -m src.evaluate --robustness` -> results/robustness.csv. No: all 5 runs give the same list.
 
 ## 6. Evaluation
-- [ ] Group comparison (primary table, FDR) and per-muscle secondary table
-  - Primary table done (results/group_comparison.csv, written for stage 5); per-muscle table still TODO.
-- [ ] Split-half reliability (ICC, MDC)
-- [ ] Correlation between parameters (redundancy)
-- [ ] Leave-one-subject-out composite score (AUC, CI, permutation p, selection stability)
-- [ ] `summary.json` with every number the report quotes
+- [x] Group comparison (primary table, FDR) and per-muscle secondary table
+  - group_comparison.csv (primary, BH over the 10), group_comparison_per_muscle.csv (80 rows, its own BH
+    family), group_comparison_exploratory.csv (centred VAF, unadjusted, not in any FDR family).
+- [x] Split-half reliability (ICC, MDC)
+  - reliability.csv: ICC(3,1) per group, SEM, MDC (z from ci_level); ratings from config `icc_ratings`.
+    Caveat for the report: halves are different directions (1,3,5 vs 2,4,6), so this is consistency
+    across directions, not test-retest; P9 uses only 3 directions per half.
+- [x] Correlation between parameters (redundancy)
+  - correlation.csv: Spearman for all subjects and within each group (pooled rho is inflated by the group
+    difference). |rho| >= config `strong_correlation` (0.7) flagged.
+- [x] Leave-one-subject-out composite score (AUC, CI, permutation p, selection stability)
+  - composite.json / composite_scores.csv / composite_selection.csv. Selection inside each fold; the
+    per-fold Mann-Whitney is vectorised over parameters (same ranking, 6x faster). Checked: a planted
+    marker is chosen in 22/22 folds; pure noise gives a non-significant permutation p.
+- [x] `summary.json` with every number the report quotes
+  - Built from the saved CSV/JSON files (primary, exploratory, reliability, correlations, composite,
+    robustness, P6 sensitivity). Run `python -m src.evaluate --robustness` before `python -m src.evaluate`.
 
 ## 7. Report and presentation
 - [ ] `src/make_report_assets.py`: figures 1-5, tables 1-3, numbers.md
@@ -98,3 +109,7 @@ Plan: Day 1 = stages 1-4 (on fake data in the cloud, then real data on the PC). 
   (S_13 T2, S_12 T3). Main results use all files; a sensitivity check excludes these 5 files (stage 5).
   Limitation: split reaches may partly reflect real fragmentation, not only a detection error.
 - If P6 is too slow on real data, keep SampEn on the raw EMG but use a vectorised implementation and/or fewer 0.25 s windows per movement; the measure itself is not changed. Decided before seeing results (2026-11-24).
+- P10 VAF is UNCENTRED (1 - SSE / sum E^2, as pre-specified). Israely et al. 2018 eq. 2 uses a CENTRED
+  denominator (muscle mean subtracted). Added the centred VAF of the same 1-synergy NMF fit as an
+  EXPLORATORY row (`exploratory_vaf1_centred`), outside the FDR family (2026-11-30). Primary values unchanged
+  (bit-identical rerun).

@@ -1,0 +1,11 @@
+parameter,times_selected,fraction_of_folds
+P2_repetition_consistency,22,1.0
+P10_synergy_vaf1,22,1.0
+P9_direction_tuning,20,0.9090909090909091
+P1_fragmentation,2,0.09090909090909091
+P3_movement_duration,0,0.0
+P4_median_frequency,0,0.0
+P6_sample_entropy,0,0.0
+P5_kurtosis,0,0.0
+P8_antagonist_correlation,0,0.0
+P7_beta_coherence,0,0.0
