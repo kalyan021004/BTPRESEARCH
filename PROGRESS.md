@@ -99,7 +99,7 @@ Plan: Day 1 = stages 1-4 (on fake data in the cloud, then real data on the PC). 
     numbers.md = every value of summary.json. Not test-compiled: no LaTeX on this PC.
 - [ ] BTP report written from `report/outline.md` (numbers only from report/generated/)
   - DRAFT complete (2026-11-30): report/main.tex + references.bib, all 7 sections + abstract. Open before
-    ticking: 2 \cite{TODO} for the earlier project report (intro lines 67, 71; details not yet given);
+    ticking: 2 \cite{TODO} for the earlier project report (Introduction; see the TODO list at the top of main.tex);
     title page fields are TODO; first compile (no LaTeX on this PC; structural check clean).
     24 references in the .bib, metadata checked in Crossref/DataCite; sentences reworded to what the
     abstracts show (Langhorne 2009 confirmed by user; Grosse 2002 to be checked by user).
