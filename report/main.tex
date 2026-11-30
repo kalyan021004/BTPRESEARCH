@@ -360,7 +360,92 @@ and P1 in only 0.091, because P2 already carries most of its information.
 \end{figure}
 
 
-% SECTION 5 DISCUSSION
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Main finding}
+Of ten MVC-free parameters fixed in advance, four separated post-stroke and healthy reaching after
+correction for multiple testing, and the same four did so in every robustness check. Correlations
+between them suggest that they capture two partly independent aspects of impaired control rather
+than four separate effects:
+\begin{itemize}
+  \item \textbf{Timing}: activation in stroke was more fragmented within a reach (P1) and less
+        repeatable from one reach to the next (P2).
+  \item \textbf{Coordination}: muscle activity in stroke changed less with reach direction (P9)
+        and was more fully explained by a single muscle synergy (P10).
+\end{itemize}
+In contrast, the parameters describing the fine statistical structure of the EMG (median frequency,
+kurtosis, sample entropy) and the coupling between muscles (beta coherence, agonist--antagonist
+correlation) did not differ. Taken together, this suggests that, in this group, stroke shows up
+more in how muscle activity is organised in time and shared across muscles than in the signal
+properties of individual muscles. With 10 patients this is a working interpretation, not a proven
+mechanism.
+
+\subsection{Comparison with Israely et al.\ (2018)}
+Israely et al.\ \cite{israely2018synergies} analysed muscle synergies in the same dataset. Two of
+their results relate directly to our significant parameters.
+
+\paragraph{One-synergy VAF (P10).} Israely et al.\ found that the variance accounted for by three
+or four synergies was lower in stroke, although the group difference did not reach their
+significance level \cite{israely2018synergies}. Our one-synergy VAF was clearly \emph{higher} in
+stroke. Several differences between the analyses could explain this, and they are not mutually
+exclusive:
+\begin{enumerate}
+  \item \emph{Different questions.} The one-synergy VAF asks how dominant a single shared pattern
+        is. The three- or four-synergy VAF asks how much activity is left unexplained after several
+        patterns. Stroke could show both: a more dominant shared pattern, with less independent
+        control of the muscles, plus more irregular left-over activity. The left-over activity would
+        fit our timing results (more fragmented, less repeatable activation). Merging of synergies
+        after stroke has been reported in walking \cite{clark2010merging} and in the arm
+        \cite{cheung2012synergy}, which would be consistent with a higher one-synergy VAF.
+  \item \emph{Centred vs uncentred VAF.} Israely et al.\ used a centred VAF, which ignores each
+        muscle's constant activation level; ours (Eq.~\eqref{eq:vaf}) does not. Our exploratory
+        check with the centred version (Eq.~\eqref{eq:vafc}) still found higher values in stroke,
+        but with weaker separation, and the two versions agreed within the stroke group but not
+        within the healthy group (Section~\ref{sec:results}). Part of the uncentred effect may
+        therefore reflect steadier, more sustained co-activity in stroke, but the direction of the
+        effect does not depend on the choice of VAF.
+  \item \emph{Normalisation.} Israely et al.\ normalised the EMG to the MVC, which our earlier
+        analysis found to be unreliable after stroke; we scaled each muscle by its own maximum
+        during reaching.
+\end{enumerate}
+We cannot tell from these data which explanation is right; a direct test would need the
+synergy analysis repeated with both VAF definitions and both normalisations.
+
+\paragraph{Direction tuning (P9).} Israely et al.\ concluded that post-stroke individuals modulate
+the activation of their synergies differently across movement directions than healthy individuals
+\cite{israely2018synergies}. Our result points the same way with a much simpler measure: in
+stroke, each muscle's mean activity changed less from one direction to another. The two measures
+are not the same. Theirs describes how the timing pattern of synergy activation differs between
+directions, ours only how much each muscle's amplitude changes. So the agreement suggests, but does
+not show, a common underlying change in direction-specific control.
+
+\subsection{Parameters that did not differ}
+Median frequency, kurtosis and sample entropy are often linked to changes in motor-unit
+recruitment after stroke \cite{TODO}. We found no group difference in any of them. Possible
+reasons are that reaching is a dynamic, moderate-effort task in which these measures also change
+with force and movement \cite{TODO}; that our patients may have been mildly impaired, as the
+dataset authors describe them \cite{israely2018synergies}; and the small sample. Sample entropy,
+expected to be lower in stroke, was non-significantly higher, and this did not change when only
+fully available muscle values were used. Beta coherence was not significant with or without
+rectification. Agonist--antagonist correlation was higher in stroke, as expected, but the
+confidence interval included no difference. These null results are reported as such: with
+10 patients, the study can only detect large differences, so they do not show that the parameters
+are unaffected by stroke.
+
+\subsection{The overlap between fragmentation and movement duration}
+P1 was very strongly correlated with movement duration (P3) in both groups. A longer reach has more
+time for separate bursts, so part of the fragmentation effect may simply reflect slower movement.
+Duration on its own just missed significance, while fragmentation passed, so P1 may add something
+beyond duration, but our data cannot separate the two. A fragmentation measure normalised to
+movement duration would be a natural next step.
+
+\subsection{Practical value}
+The four parameters need no MVC test, which is often hard to obtain reliably after stroke, and most
+were reliable across reach directions. The composite score was not better than P10 alone. For a
+simple assessment, one parameter from each of the two aspects (for example P2 for timing and P10 for
+coordination) may therefore be enough, but this needs testing in new data.
+
 
 % SECTION 6 LIMITATIONS
 
