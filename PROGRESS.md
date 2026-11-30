@@ -99,6 +99,53 @@ Plan: Day 1 = stages 1-4 (on fake data in the cloud, then real data on the PC). 
 - [ ] Limitations section: n = 22, no clinical scores, ages not reported, crosstalk,
       split reaches in flagged files may partly reflect real fragmentation
 
+## Findings for the report (interpretation, 2026-11-30)
+Numbers here are for orientation only. In the report and slides, quote them from report/generated/numbers.md
+or the tables (sources: results/summary.json, group_comparison*.csv, correlation.csv).
+
+### F1. P10 VAF is uncentred; how it differs from Israely et al. 2018
+- **Our P10 (primary):** uncentred VAF, 1 - SSE / sum(E^2). One synergy; envelopes normalised per muscle to their
+  own maximum. Pre-specified.
+- **Israely et al. 2018 (eq. 2):** centred VAF, 1 - ||V - WH||^2 / ||V - V_mean||^2, with each muscle's mean
+  subtracted. They used MVC-normalised EMG and chose 4 synergies. Their VAF at 3 and 4 synergies was lower in
+  stroke, but the difference was not significant (MANOVA p < 0.1 against their alpha of 0.05).
+- **Why the directions do not contradict each other:**
+  1. VAF with 1 synergy measures how dominant one shared muscle pattern is. VAF with 3-4 synergies measures
+     the leftover after 3-4 patterns. Stroke can have both a more dominant single pattern (less independent
+     muscle control, "merging") and more irregular leftover activity. The leftover fits P1 (more fragmented)
+     and P2 (less repeatable).
+  2. The centred denominator ignores the constant activation level, so it gives lower values.
+  3. MVC normalisation is unreliable after stroke (earlier finding); we use each muscle's own maximum.
+  4. Their group difference was a non-significant trend.
+- **Centred-VAF check (exploratory, not in the FDR family; results/group_comparison_exploratory.csv):**
+  - Still higher in stroke, but weaker: healthy median about 0.32 vs stroke about 0.40, AUC about 0.77
+    [0.53-0.95], unadjusted p about 0.04.
+  - Primary uncentred P10: AUC about 0.96 [0.86-1.00], q about 0.003.
+  - Centring does not change the direction. Uncentred and centred VAF agree within stroke (rho about 0.72),
+    not within healthy (rho about 0).
+- **Before citing:** check Clark et al. 2010 and Cheung et al. 2012 (merging of synergies after stroke).
+
+### F2. P1, P2, P9 and P10 are about two markers, not four (results/correlation.csv)
+- Pooled correlations are inflated by the group difference, so judge redundancy by within-group Spearman
+  rho, shown as all / healthy / stroke:
+  - P1-P2: -0.84 / -0.84 / -0.44
+  - P9-P10: -0.86 / -0.57 / -0.77
+  - P2-P10: -0.76 / -0.64 / -0.31
+  - P1-P10: 0.68 / 0.78 / -0.15
+  - P1-P9: -0.50 / -0.57 / 0.24
+  - P2-P9: 0.62 / 0.58 / -0.04
+- **Timing cluster, P1 + P2:** activation is fragmented and less repeatable across reaches. P1 also
+  correlates about 0.90 with duration (P3), so part of P1 reflects slower reaches.
+- **Coordination cluster, P9 + P10:** less direction-specific tuning, and more activity explained by one
+  shared muscle pattern.
+- **Between the clusters:** links are weaker and inconsistent across groups. With n = 10 stroke subjects,
+  within-group correlations are uncertain.
+- **The composite confirms the redundancy:**
+  - It picks P2, P10 and P9 in almost every fold; P1 is picked in 2 of 22 folds because P2 carries its information.
+  - Composite AUC is about 0.93 [0.80-1.00] with permutation p about 0.0015. That is not better than P10 alone.
+- **Report wording:** "two partly independent aspects of impaired control (temporal regularity and
+  muscle coordination), each measured by two correlated parameters".
+
 ## Decisions log
 - MVC files are not used: the MVC was unreliable after stroke (33 % vs 6 % exceedance, earlier analysis).
 - Only directions 1-6 are used (done by every subject).
