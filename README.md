@@ -88,6 +88,9 @@ python -m src.evaluate
 
 # 7. Figures (PDF + PNG) -> figures/; tables (md + tex) + numbers.md -> report/generated/   (~20 s)
 python -m src.make_report_assets
+
+# 8. Slides (12, 16:9) -> report/slides.pptx, numbers from numbers.md, figures from figures/*.png
+python -m src.make_slides
 ```
 
 Notes:
@@ -117,6 +120,7 @@ src/parameters.py          the 10 parameters (+ 1 exploratory: centred VAF)     
 src/extract.py             runs the parameters for every subject -> results/        [done]
 src/evaluate.py            statistics, reliability, composite score, summary.json   [done]
 src/make_report_assets.py  tables + figures from results/ only                       [done]
+src/make_slides.py         presentation report/slides.pptx (python-pptx)             [done]
 src/utils.py               config, seeds, saving                                     [done]
 scripts/make_fake_data.py  fake data in the real file format                         [done]
 results/                   every number, as CSV / JSON (pushed to GitHub)

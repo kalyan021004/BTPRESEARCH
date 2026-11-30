@@ -104,7 +104,11 @@ Plan: Day 1 = stages 1-4 (on fake data in the cloud, then real data on the PC). 
     24 references in the .bib, metadata checked in Crossref/DataCite; sentences reworded to what the
     abstracts show (Langhorne 2009 confirmed by user; Grosse 2002 to be checked by user).
     Hermens 2000 cited in Data for SENIAM placement (stated in Israely 2018 Methods). Open TODOs listed at top of main.tex.
-- [ ] Slides (about 10) from the same figures
+- [x] Slides (about 10) from the same figures
+  - src/make_slides.py -> report/slides.pptx, 12 slides, python-pptx (user's choice; only slide dependency).
+    Numbers parsed from numbers.md, settings from config, PNG figures. Rendered through PowerPoint and checked
+    by eye: no overlap or cut-off; body text >= 18 pt (source line 14 pt, slide numbers 12 pt).
+    Title slide fields TODO. 33 % vs 6 % MVC finding stated without numbers (not in numbers.md).
 - [x] Limitations section: n = 22, no clinical scores, ages not reported, crosstalk,
       split reaches in flagged files may partly reflect real fragmentation
   - In report/main.tex section 6, plus: mild impairment, reliability design, P1-duration overlap,
