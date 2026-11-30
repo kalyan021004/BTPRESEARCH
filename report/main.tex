@@ -3,6 +3,16 @@
 % Rules: every result number is quoted from generated/numbers.md; figures from ../figures/ (PDF);
 % tables from generated/*.tex. Regenerate those with `python -m src.make_report_assets`.
 % \cite{TODO} marks a claim that still needs a checked reference (never invent one).
+%
+% ===================== OPEN TODO FIELDS (search for "TODO") =====================
+% Title page (\author / \date below):
+%   - full name, roll number, teammate(s) (delete that line if none),
+%     supervisor name and title, department, submission date
+% Citations - the earlier project report (add it to references.bib as @techreport):
+%   - Introduction, "...6 percent of healthy ones ($p = 0.007$; earlier project report \cite{TODO})"
+%   - Introduction, "...standard machine-learning classifiers separate the two groups well \cite{TODO}"
+% To check against the paper itself: Grosse 2002 (P7 sentence; no abstract was available).
+% ================================================================================
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
@@ -97,7 +107,9 @@ We used the public dataset of Israely et al.\ on Mendeley Data \cite{israely2019
 \cite{israely2018synergies}. Participants reached with the right arm towards targets in several
 directions while surface EMG was recorded from eight right-side shoulder and arm muscles:
 trapezius (middle fibres, TRAP), anterior, medial and posterior deltoid (AD, MD, PD), pectoralis
-major (PEC), infraspinatus (INF), biceps brachii (BIC) and triceps brachii (TRI).
+major (PEC), infraspinatus (INF), biceps brachii (BIC) and triceps brachii (TRI). Electrodes
+were placed according to the SENIAM recommendations \cite{hermens2000seniam}, as reported by
+Israely et al.\ \cite{israely2018synergies}.
 
 \paragraph{Participants.} The published data contain 12 healthy people and 10 stroke patients.
 The stroke folders are numbered 1--6 and 10--13; folders 7--9 are not part of the published data.

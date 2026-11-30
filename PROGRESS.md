@@ -102,8 +102,8 @@ Plan: Day 1 = stages 1-4 (on fake data in the cloud, then real data on the PC). 
     ticking: 2 \cite{TODO} for the earlier project report (intro lines 67, 71; details not yet given);
     title page fields are TODO; first compile (no LaTeX on this PC; structural check clean).
     24 references in the .bib, metadata checked in Crossref/DataCite; sentences reworded to what the
-    abstracts show (Langhorne 2009 and Grosse 2002: no abstract available, cited on their titles).
-    Hermens 2000 is in the .bib but not cited (no source says the electrodes followed SENIAM).
+    abstracts show (Langhorne 2009 confirmed by user; Grosse 2002 to be checked by user).
+    Hermens 2000 cited in Data for SENIAM placement (stated in Israely 2018 Methods). Open TODOs listed at top of main.tex.
 - [ ] Slides (about 10) from the same figures
 - [x] Limitations section: n = 22, no clinical scores, ages not reported, crosstalk,
       split reaches in flagged files may partly reflect real fragmentation
