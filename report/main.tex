@@ -68,7 +68,34 @@ electrode gain, skin properties or the MVC.
 \end{itemize}
 
 
-% SECTION 2 DATA
+\section{Data}
+\label{sec:data}
+
+We used the public dataset of Israely et al.\ on Mendeley Data \cite{israely2019dataset}
+(licence CC~BY~4.0), the same recordings analysed for muscle synergies in
+\cite{israely2018synergies}. Participants reached with the right arm towards targets in several
+directions while surface EMG was recorded from eight right-side shoulder and arm muscles:
+trapezius (middle fibres, TRAP), anterior, medial and posterior deltoid (AD, MD, PD), pectoralis
+major (PEC), infraspinatus (INF), biceps brachii (BIC) and triceps brachii (TRI).
+
+\paragraph{Participants.} The published data contain 12 healthy people and 10 stroke patients.
+The stroke folders are numbered 1--6 and 10--13; folders 7--9 are not part of the published data.
+
+\paragraph{Files.} Each reach direction (``target'') is one file with five repeated reaches,
+exported by the Delsys EMGworks software as comma-separated text: a time column and the eight
+channels of raw EMG in volts, with seven significant digits and a sampling rate of 1925.926\,Hz in
+every file. Each file has zero padding at the start and end, which we removed. In total
+the dataset has 189 target files.
+
+\paragraph{Directions used.} Most participants reached to nine targets, but three patients
+recorded only targets 1--6. To compare like with like, we used only the six directions done by
+every participant, giving 132 analysed files (22 participants $\times$ 6 directions).
+
+\paragraph{MVC recordings not used.} The dataset also contains one MVC file per muscle. These are
+already RMS envelopes, with smoothing windows that differ between files. In line with the aim of
+this project, and because of the earlier finding that the MVC is unreliable after stroke, they were
+not used anywhere.
+
 
 % SECTION 3 METHODS
 
