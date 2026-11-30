@@ -86,7 +86,7 @@ python -m src.evaluate --robustness
 #    Run this AFTER step 5, because summary.json also reads robustness.csv.
 python -m src.evaluate
 
-# 7. Tables + figures for the report -> report/generated/, figures/   (NOT IMPLEMENTED YET: Stage 7)
+# 7. Figures (PDF + PNG) -> figures/; tables (md + tex) + numbers.md -> report/generated/   (~20 s)
 python -m src.make_report_assets
 ```
 
@@ -116,7 +116,7 @@ src/dataset.py             reading the Delsys files, cleaning, finding the reach
 src/parameters.py          the 10 parameters (+ 1 exploratory: centred VAF)        [done]
 src/extract.py             runs the parameters for every subject -> results/        [done]
 src/evaluate.py            statistics, reliability, composite score, summary.json   [done]
-src/make_report_assets.py  tables + figures from results/ only                       [TODO]
+src/make_report_assets.py  tables + figures from results/ only                       [done]
 src/utils.py               config, seeds, saving                                     [done]
 scripts/make_fake_data.py  fake data in the real file format                         [done]
 results/                   every number, as CSV / JSON (pushed to GitHub)
