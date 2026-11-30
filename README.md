@@ -52,37 +52,75 @@ data/raw/EMG_Reaching_Healthy_Stroke/
 
 ```bash
 pip install -r requirements.txt
-
-python -m src.dataset --check          # 1. fixed subject list + checks every file finds 5 reaches
-python -m src.extract                  # 2. all parameters for every subject  -> results/
-python -m src.evaluate                 # 3. statistics                        -> results/
-python -m src.make_report_assets       # 4. tables + figures                  -> report/generated/, figures/
 ```
 
-Without the real data (for development), use the fake data, which has the same file format:
+### Rerun the whole analysis on the real data
+
+Run the commands in this order from the project folder. Each step reads only what the previous steps wrote
+to `results/`. Times are on a normal laptop.
+
+```bash
+# 1. Fixed subject list + check that every file loads and has 5 reaches          (~1 min)
+python -m src.dataset --check
+
+# 2. All 10 parameters for every subject -> results/parameters_*.csv              (~8 min)
+python -m src.extract
+
+# 3. Robustness reruns (Stage 5) -> results/ablations/<name>/                       (~8 min each)
+python -m src.extract --ablation threshold_low     # reach detection at 20 % instead of 25 %
+python -m src.extract --ablation threshold_high    # reach detection at 30 %
+python -m src.extract --ablation no_rectify        # P7 coherence without rectification
+python -m src.extract --exclude                    # without the 5 flagged files -> exclude_flagged/
+
+# 4. Group comparison for each robustness run                                        (~20 s each)
+python -m src.evaluate --tag threshold_low
+python -m src.evaluate --tag threshold_high
+python -m src.evaluate --tag no_rectify
+python -m src.evaluate --tag exclude_flagged
+
+# 5. Robustness table: does the list of significant parameters change? -> results/robustness.csv
+python -m src.evaluate --robustness
+
+# 6. Main statistics -> results/ (group comparisons, reliability, correlation,     (~3 min)
+#    leave-one-subject-out composite with 2000 permutations, P6 sensitivity, summary.json)
+#    Run this AFTER step 5, because summary.json also reads robustness.csv.
+python -m src.evaluate
+
+# 7. Tables + figures for the report -> report/generated/, figures/   (NOT IMPLEMENTED YET: Stage 7)
+python -m src.make_report_assets
+```
+
+Notes:
+- `ConvergenceWarning` messages from scikit-learn NMF during step 2 and 3 are expected and harmless:
+  the one-synergy VAF equals the exact rank-1 optimum (checked; see PROGRESS.md). Add `-W ignore` after
+  `python` to hide them.
+- Everything is deterministic (seed in `configs/base.yaml`): a rerun gives the same files.
+- Every setting is in `configs/base.yaml`; the 5 excluded files are under `sensitivity.exclude_trials`.
+
+### Without the real data (development)
+
+The fake data has the same file format; outputs go to `results/ablations/fake*/` (not pushed).
 
 ```bash
 python scripts/make_fake_data.py
 python -m src.dataset --data data/fake/EMG_Reaching_Healthy_Stroke --check --tag fake
 python -m src.extract --data data/fake/EMG_Reaching_Healthy_Stroke --tag fake
 python -m src.evaluate --tag fake
-python -m src.make_report_assets --tag fake
 ```
-
-Sensitivity checks: `python -m src.extract --ablation threshold_low` (see `ablations:` in `configs/base.yaml`).
 
 ## Folder structure
 
 ```
 configs/base.yaml          every setting and threshold (single source of truth)
 src/dataset.py             reading the Delsys files, cleaning, finding the reaches  [done, tested]
-src/parameters.py          the 10 parameters                                         [P3 done, rest TODO]
-src/extract.py             runs the parameters for every subject -> results/        [loop done, tables TODO]
-src/evaluate.py            statistics, reliability, composite score                  [TODO]
+src/parameters.py          the 10 parameters (+ 1 exploratory: centred VAF)        [done]
+src/extract.py             runs the parameters for every subject -> results/        [done]
+src/evaluate.py            statistics, reliability, composite score, summary.json   [done]
 src/make_report_assets.py  tables + figures from results/ only                       [TODO]
 src/utils.py               config, seeds, saving                                     [done]
 scripts/make_fake_data.py  fake data in the real file format                         [done]
 results/                   every number, as CSV / JSON (pushed to GitHub)
+results/ablations/<name>/  robustness reruns (fake* folders are not pushed)
 figures/                   PNG figures (pushed)
 report/outline.md          report + slide plan; report/generated/ holds the auto-made tables
 ```
