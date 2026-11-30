@@ -320,6 +320,32 @@ def make_summary(res, cfg: dict) -> dict:
             "missing_stroke": [int(p6.loc["missing_stroke", "targets_missing"]), int(p6.loc["missing_stroke", "targets_total"])],
             "full_targets_auc": float(p6.loc["full_targets_only", "auc"]),
             "full_targets_p": float(p6.loc["full_targets_only", "p"])}
+    f = res / "data_check.csv"
+    if f.exists():
+        dc = pd.read_csv(f)
+        extra = dc[dc["n_movements"] != cfg["data"]["expected_movements_per_target"]]
+        out["data_check"] = {"n_target_files": len(dc), "n_files_other_movement_count": len(extra),
+                             "files_other_movement_count": [f"{r.subject} T{r.target}" for r in extra.itertuples()]}
+    long = pd.read_csv(res / "parameters_long.csv")
+    out["n_trials_analysed"] = int((long["parameter"] == "P3_movement_duration").sum())
+    f = res / "group_comparison_per_muscle.csv"
+    if f.exists():
+        pm = pd.read_csv(f)
+        sec = pm[pm["label"] == "secondary"]
+        hit = sec[sec["q_bh_secondary"] < cfg["stats"]["alpha"]]
+        out["per_muscle"] = {"n_rows": len(sec), "n_significant": len(hit),
+                             "significant": [f"{r.parameter}|{r.muscle}" for r in hit.itertuples()]}
+    f = res / "correlation.csv"
+    if f.exists():
+        c = pd.read_csv(f)
+        p13 = c[(c.param_a == "P1_fragmentation") & (c.param_b == "P3_movement_duration")]
+        out["rho_P1_P3"] = dict(zip(p13["scope"], p13["rho"]))
+    subj = pd.read_csv(res / "parameters_subject.csv")
+    if "exploratory_vaf1_centred" in subj:
+        out["rho_vaf_uncentred_centred"] = {
+            scope: float(d[["P10_synergy_vaf1", "exploratory_vaf1_centred"]].corr("spearman").iloc[0, 1])
+            for scope, d in (("all", subj), ("healthy", subj[subj.group == "healthy"]),
+                             ("stroke", subj[subj.group == "stroke"]))}
     return out
 
 

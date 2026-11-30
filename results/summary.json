@@ -326,5 +326,40 @@
     ],
     "full_targets_auc": 0.5583333333333333,
     "full_targets_p": 0.668216305163999
+  },
+  "data_check": {
+    "n_target_files": 189,
+    "n_files_other_movement_count": 5,
+    "files_other_movement_count": [
+      "S_12 T3",
+      "S_12 T5",
+      "S_13 T2",
+      "S_13 T3",
+      "S_13 T4"
+    ]
+  },
+  "n_trials_analysed": 132,
+  "per_muscle": {
+    "n_rows": 80,
+    "n_significant": 7,
+    "significant": [
+      "P1_fragmentation|AD",
+      "P1_fragmentation|TRI",
+      "P2_repetition_consistency|AD",
+      "P2_repetition_consistency|MD",
+      "P9_direction_tuning|AD",
+      "P9_direction_tuning|INF",
+      "P10_synergy_vaf1|ALL"
+    ]
+  },
+  "rho_P1_P3": {
+    "all": 0.8961038961038963,
+    "healthy": 0.8461538461538463,
+    "stroke": 0.9272727272727272
+  },
+  "rho_vaf_uncentred_centred": {
+    "all": 0.541501976284585,
+    "healthy": -0.006993006993006993,
+    "stroke": 0.7212121212121212
   }
 }

@@ -199,3 +199,16 @@
 - p6_sensitivity.missing_stroke: 26, 480
 - p6_sensitivity.full_targets_auc: 0.558
 - p6_sensitivity.full_targets_p: 0.668
+- data_check.n_target_files: 189
+- data_check.n_files_other_movement_count: 5
+- data_check.files_other_movement_count: S_12 T3, S_12 T5, S_13 T2, S_13 T3, S_13 T4
+- n_trials_analysed: 132
+- per_muscle.n_rows: 80
+- per_muscle.n_significant: 7
+- per_muscle.significant: P1_fragmentation|AD, P1_fragmentation|TRI, P2_repetition_consistency|AD, P2_repetition_consistency|MD, P9_direction_tuning|AD, P9_direction_tuning|INF, P10_synergy_vaf1|ALL
+- rho_P1_P3.all: 0.896
+- rho_P1_P3.healthy: 0.846
+- rho_P1_P3.stroke: 0.927
+- rho_vaf_uncentred_centred.all: 0.542
+- rho_vaf_uncentred_centred.healthy: -0.007
+- rho_vaf_uncentred_centred.stroke: 0.721

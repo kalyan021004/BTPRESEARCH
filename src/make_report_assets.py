@@ -66,8 +66,8 @@ def fmt_p(p: float) -> str:
 
 def save(fig, out: Path, name: str) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    for ext in ("pdf", "png"):
-        fig.savefig(out / f"{name}.{ext}")
+    fig.savefig(out / f"{name}.pdf", metadata={"CreationDate": None})   # no timestamp: reruns are identical
+    fig.savefig(out / f"{name}.png")
     plt.close(fig)
     print(f"  saved {out / name}.pdf/.png")
 
