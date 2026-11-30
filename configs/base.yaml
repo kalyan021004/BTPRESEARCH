@@ -103,6 +103,14 @@ stats:
   n_perm: 2000
   composite_top_k: 3           # parameters chosen INSIDE each leave-one-out fold
 
+sensitivity:                   # Stage 5: `python -m src.extract --exclude` -> results/ablations/exclude_flagged/
+  exclude_trials:              # the 5 files with 6 detected movements (PROGRESS.md decisions log)
+    - [S_12, 3]
+    - [S_12, 5]
+    - [S_13, 2]
+    - [S_13, 3]
+    - [S_13, 4]
+
 ablations:                     # sensitivity checks (Stage 5 in PROGRESS.md)
   threshold_low:  {movement.threshold_frac: 0.20}
   threshold_high: {movement.threshold_frac: 0.30}

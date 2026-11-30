@@ -4,6 +4,7 @@ Stage "train" of this project: compute every parameter for every subject.  (Run 
     python -m src.extract                          # real data, path from configs/base.yaml
     python -m src.extract --data data/fake/EMG_Reaching_Healthy_Stroke --tag fake
     python -m src.extract --ablation threshold_low # one sensitivity check from the config
+    python -m src.extract --exclude                # skip config sensitivity.exclude_trials -> exclude_flagged/
 
 Writes (to results/ or results/ablations/<tag>/):
     subjects.csv               fixed subject list (order = leave-one-subject-out folds)
@@ -25,16 +26,18 @@ from src.dataset import common_targets, discover_subjects, load_trial, subject_t
 from src.utils import load_config, results_dir, save_csv, set_seed, with_ablation
 
 
-def compute_long(subjects, targets, cfg, halves: dict | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+def compute_long(subjects, targets, cfg, halves: dict | None = None,
+                 exclude: set | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Run every parameter function. Functions still raising NotImplementedError are skipped with a note.
 
     Returns (long, half_rows). half_rows holds the PER_SUBJECT parameters (P7, P9, P10) recomputed on
     the trials of each split half ({"a": [1, 3, 5], ...}), with a column `half`; per-trial parameters
-    need no recomputation (their halves are taken from `long`)."""
+    need no recomputation (their halves are taken from `long`). `exclude` = {(subject, target)} trials
+    skipped entirely, so per-subject parameters are also computed without them."""
     rows, half_rows, skipped = [], [], set()
     for i, s in enumerate(subjects, 1):
         print(f"  [{i}/{len(subjects)}] {s.sid}", flush=True)
-        trials = [load_trial(s, t, cfg) for t in targets]
+        trials = [load_trial(s, t, cfg) for t in targets if (s.sid, t) not in (exclude or set())]
         for tr in trials:
             if len(tr.movements) != cfg["data"]["expected_movements_per_target"]:
                 print(f"      [check] Target {tr.target}: {len(tr.movements)} movements")
@@ -108,13 +111,16 @@ def main():
     ap.add_argument("--data", help="override paths.data_root")
     ap.add_argument("--tag", help="write to results/ablations/<tag>/ (e.g. fake)")
     ap.add_argument("--ablation", help="name of an entry in config 'ablations'")
+    ap.add_argument("--exclude", action="store_true", help="skip config sensitivity.exclude_trials")
     a = ap.parse_args()
 
     cfg = load_config(a.config, {"paths.data_root": a.data} if a.data else None)
     if a.ablation:
         cfg = with_ablation(cfg, a.ablation)
     set_seed(cfg["seed"])
-    out = results_dir(cfg, "_".join(x for x in (a.tag, a.ablation) if x) or None)   # e.g. fake_threshold_low
+    name = "_".join(x for x in (a.tag, a.ablation, "exclude_flagged" if a.exclude else None) if x)
+    out = results_dir(cfg, name or None)                                       # e.g. fake_threshold_low
+    exclude = {(sid, int(t)) for sid, t in cfg["sensitivity"]["exclude_trials"]} if a.exclude else set()
 
     subjects = discover_subjects(Path(cfg["paths"]["data_root"]))
     targets = common_targets(subjects) if cfg["data"]["targets"] == "common" else cfg["data"]["targets"]
@@ -124,7 +130,9 @@ def main():
 
     rh = cfg["split"]["reliability_halves"]
     halves = {"a": [t for t in rh["half_a"] if t in targets], "b": [t for t in rh["half_b"] if t in targets]}
-    long, half_rows = compute_long(subjects, targets, cfg, halves)
+    if exclude:
+        print(f"excluding {len(exclude)} trials: {sorted(exclude)}")
+    long, half_rows = compute_long(subjects, targets, cfg, halves, exclude)
     save_csv(long, out / "parameters_long.csv")
     save_csv(per_muscle_level(long, targets), out / "parameters_subject_muscle.csv")
     save_csv(to_subject_level(long, targets), out / "parameters_subject.csv")
