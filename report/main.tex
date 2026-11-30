@@ -489,7 +489,31 @@ coordination) may therefore be enough, but this needs testing in new data.
 \end{itemize}
 
 
-% SECTION 7 CONCLUSION
+\section{Conclusion and next steps}
+\label{sec:conclusion}
+
+Ten statistical EMG parameters that need no MVC were defined in advance and compared between
+12 healthy people and 10 stroke patients during reaching. Four of them separated the groups after
+correction for multiple testing: activation fragmentation, repetition consistency, direction tuning
+depth and one-synergy VAF. The result did not change with different reach-detection thresholds,
+without the files where reach detection was uncertain, or with coherence computed without
+rectification. The four parameters suggest two partly independent aspects of impaired control: the
+\emph{timing} of activation within and across repeated reaches, and the \emph{coordination} of
+muscles across reach directions. Parameters describing the signal statistics of single muscles did
+not differ.
+
+Next steps:
+\begin{itemize}
+  \item Test the four parameters on independent and longitudinal data, for example from the
+        PhysioMio project \cite{TODO}, to see whether they change as patients recover.
+  \item Relate them to clinical scores such as the Fugl-Meyer assessment, which this dataset does
+        not include.
+  \item Separate fragmentation from movement duration, for example by normalising the burst count
+        to reach duration.
+  \item Repeat the synergy comparison with both centred and uncentred VAF and with more than one
+        synergy, to test the explanations in Section~\ref{sec:discussion}.
+\end{itemize}
+
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}
