@@ -1,0 +1,4 @@
+row,subjects,subjects_affected,cells,cells_incomplete,targets_missing,targets_total,n_h,n_s,median_healthy,q1_healthy,q3_healthy,median_stroke,q1_stroke,q3_stroke,p,cliffs_delta,delta_ci_low,delta_ci_high,auc,auc_ci_low,auc_ci_high,separation,hedges_g,muscles_per_subject_median,note
+missing_healthy,12.0,11.0,96.0,17.0,31.0,576.0,,,,,,,,,,,,,,,,,,,"sensitivity check, not in FDR family"
+missing_stroke,10.0,6.0,80.0,11.0,22.0,480.0,,,,,,,,,,,,,,,,,,,"sensitivity check, not in FDR family"
+full_targets_only,,,,,,,12.0,10.0,0.6989639551787766,0.6721753217096456,0.7282401516828261,0.700008359188247,0.6592132160883,0.7380852280058645,0.5751565767276567,0.15,-0.4,0.6333333333333333,0.575,0.3,0.8166666666666667,0.575,0.09138517843875513,7.0,"sensitivity check, not in FDR family"

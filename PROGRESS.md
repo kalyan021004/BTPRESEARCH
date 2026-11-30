@@ -57,16 +57,25 @@ Plan: Day 1 = stages 1-4 (on fake data in the cloud, then real data on the PC). 
     (0.68848730, = SVD rank-1 bound), so the 66 ConvergenceWarnings are harmless.
 
 ## 5. Ablations (robustness)
-- [ ] `--ablation threshold_low` and `threshold_high` (movement detection)
-- [ ] `--ablation no_rectify` (coherence without rectification)
-- [ ] Sensitivity check excluding the 5 flagged files (S_12 T3/T5, S_13 T2/T3/T4)
-- [ ] P6 sensitivity check: report missing P6 targets per group, then redo the P6 comparison using only
+- [x] `--ablation threshold_low` and `threshold_high` (movement detection)
+  - 2026-11-30. [check] at 0.20: 7 files (new: H_2 T1, H_9 T1, S_6 T2, S_12 T1 = 8 movements; S_12 T5 no longer flagged).
+    At 0.30: 3 files (S_12 T3/T5, S_13 T3). Same significant list as main in both runs (results/robustness.csv).
+- [x] `--ablation no_rectify` (coherence without rectification)
+  - P7 is still not significant without rectification (q 0.22 vs 0.35); the significant list is unchanged.
+- [x] Sensitivity check excluding the 5 flagged files (S_12 T3/T5, S_13 T2/T3/T4)
+  - New `python -m src.extract --exclude` (list in config `sensitivity.exclude_trials`) skips the trials before
+    computing, so P7/P9/P10 are recomputed. Same significant list as main.
+- [x] P6 sensitivity check: report missing P6 targets per group, then redo the P6 comparison using only
       subject x muscle cells with all 6 targets (`n_targets` = 6). The primary P6 rule is unchanged. Planned 2026-11-24,
       before any group comparison.
-- [ ] Short table: does the list of significant parameters change?
+  - results/sensitivity_p6.csv: missing targets are similar in both groups (healthy 36 of 576, stroke 26 of 480).
+    All-6-targets cells only: still not significant (AUC 0.56), the same conclusion as primary P6.
+- [x] Short table: does the list of significant parameters change?
+  - `python -m src.evaluate --robustness` -> results/robustness.csv. No: all 5 runs give the same list.
 
 ## 6. Evaluation
 - [ ] Group comparison (primary table, FDR) and per-muscle secondary table
+  - Primary table done (results/group_comparison.csv, written for stage 5); per-muscle table still TODO.
 - [ ] Split-half reliability (ICC, MDC)
 - [ ] Correlation between parameters (redundancy)
 - [ ] Leave-one-subject-out composite score (AUC, CI, permutation p, selection stability)
