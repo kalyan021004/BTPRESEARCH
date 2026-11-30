@@ -14,6 +14,11 @@ data:
   muscles: [TRAP, AD, MD, PD, PEC, INF, BIC, TRI]
   targets: common              # "common" = only the reach directions done by EVERY subject (1-6)
   expected_movements_per_target: 5
+  stroke_group_reported:       # as reported by Israely et al. 2018 (Methods, Participants), for their 13 patients;
+                               # descriptive only, used by the slides, not by the analysis
+    n_in_paper: 13
+    days_post_stroke: [21.8, 11.9]   # mean, SD
+    fugl_meyer_mean: 50.8            # described as mild motor impairment
 
 # "Split": 22 subjects is too few for a train/val/test split.
 # Group statistics use all subjects; the only trained model (composite score) uses

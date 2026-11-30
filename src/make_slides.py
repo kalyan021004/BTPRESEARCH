@@ -177,7 +177,7 @@ def s02_problem(prs, num, cfg):
     for i, (head, items) in enumerate([
         ("Problem", ["EMG is usually scaled to a maximum voluntary contraction (MVC)",
                      "After stroke, a weak muscle may not reach its true maximum in that test",
-                     "Earlier project, same data: reaching exceeded the MVC far more often in stroke"]),
+                     "Reaching exceeded the MVC far more often in stroke (earlier project)"]),
         ("Aim", [f"Define {num['n_primary']} simple EMG parameters that need no MVC, fixed in advance",
                  "Test which ones separate stroke patients from healthy people",
                  "Focus on new, interpretable parameters, not another classifier"]),
@@ -190,9 +190,10 @@ def s02_problem(prs, num, cfg):
 
 def s03_dataset(prs, num, cfg):
     s = new_slide(prs, "Public dataset: reaching in six directions",
-                  "Israely et al. data on Mendeley. Twelve healthy, ten stroke in the published data. Patients "
-                  "were recorded in the subacute phase, a few weeks after stroke, with mild impairment "
-                  "(Israely et al. 2018). Only the directions done by everyone are used.")
+                  "Israely et al. data on Mendeley. Twelve healthy, ten stroke in the published data. Israely et al. "
+                  "2018 report their patients were tested about three weeks after stroke with mild impairment; "
+                  "those figures are for their 13 patients. Only the directions done by everyone are used.")
+    rep = cfg["data"]["stroke_group_reported"]
     targets = sorted(set(cfg["split"]["reliability_halves"]["half_a"] + cfg["split"]["reliability_halves"]["half_b"]))
     stats = [(num["n_healthy"], "healthy", HEALTHY), (num["n_stroke"], "stroke", STROKE),
              (str(len(cfg["data"]["muscles"])), "arm and shoulder muscles", NAVY),
@@ -204,7 +205,9 @@ def s03_dataset(prs, num, cfg):
         text_box(s, x, y + 0.15, cw, 1.0, [val], 54, col, HEAD_FONT, True, align=PP_ALIGN.CENTER)
         text_box(s, x + 0.1, y + 1.2, cw - 0.2, 0.6, [lab], 18, MUTED, align=PP_ALIGN.CENTER)
     text_box(s, MARGIN, y + 2.3, W - 2 * MARGIN, 2.6, [
-        "Israely et al. (2018): stroke patients in the subacute phase, with mild motor impairment",
+        f"Patients tested about 3 weeks after stroke ({rep['days_post_stroke'][0]} ± "
+        f"{rep['days_post_stroke'][1]} days), mild impairment (mean Fugl-Meyer {rep['fugl_meyer_mean']}); "
+        f"Israely et al. 2018, their {rep['n_in_paper']} patients",
         f"Right arm, {cfg['data']['expected_movements_per_target']} repeated reaches per direction; "
         f"{num['n_trials_analysed']} files analysed",
         "Raw EMG in volts; the separate MVC recordings are not used anywhere",
