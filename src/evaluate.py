@@ -9,13 +9,14 @@ targets as independent samples.
 
 Writes (results/ or results/ablations/<tag>/):
     group_comparison.csv             primary table: one row per parameter
+    group_comparison_exploratory.csv exploratory parameters (centred VAF), not in FDR family
     sensitivity_p6.csv               stage 5 P6 check (all-targets cells only; not in FDR family)
     robustness.csv                   (--robustness) significant list per ablation / sensitivity run
-    group_comparison_per_muscle.csv  secondary: one row per parameter x muscle/pair       [TODO]
-    reliability.csv                  split-half ICC per parameter and group               [TODO]
-    correlation.csv                  Spearman matrix between primary parameters           [TODO]
-    composite.json, composite_scores.csv, composite_selection.csv                         [TODO]
-    summary.json                     the key numbers the report quotes                    [TODO]
+    group_comparison_per_muscle.csv  secondary: one row per parameter x muscle/pair       
+    reliability.csv                  split-half ICC per parameter and group               
+    correlation.csv                  Spearman matrix between primary parameters           
+    composite.json, composite_scores.csv, composite_selection.csv                         
+    summary.json                     the key numbers the report quotes                    
 """
 from __future__ import annotations
 
@@ -23,14 +24,14 @@ import argparse
 
 import numpy as np
 import pandas as pd
-from scipy.stats import mannwhitneyu
+from scipy.stats import mannwhitneyu, norm, spearmanr
 
 from src.utils import load_config, results_dir, save_csv, save_json, set_seed
 
 
 # ---------------------------------------------------------------------------- statistics helpers
 def cliffs_delta(h: np.ndarray, s: np.ndarray) -> float:
-    """TODO: delta = P(stroke > healthy) - P(stroke < healthy), over all pairs. Range -1..1."""
+    """delta = P(stroke > healthy) - P(stroke < healthy), over all pairs. Range -1..1."""
     h, s = _finite(h), _finite(s)
     if not len(h) or not len(s):
         return np.nan
@@ -38,7 +39,7 @@ def cliffs_delta(h: np.ndarray, s: np.ndarray) -> float:
 
 
 def auc_stroke_higher(h: np.ndarray, s: np.ndarray) -> float:
-    """TODO: AUC = P(stroke > healthy) + 0.5 * P(tie)  ( = (delta + 1) / 2 ).
+    """AUC = P(stroke > healthy) + 0.5 * P(tie)  ( = (delta + 1) / 2 ).
     0.5 = no separation. Values < 0.5 mean stroke is LOWER; also report max(AUC, 1 - AUC) as
     'separation' so parameters that go down in stroke are ranked fairly."""
     d = cliffs_delta(h, s)
@@ -46,7 +47,7 @@ def auc_stroke_higher(h: np.ndarray, s: np.ndarray) -> float:
 
 
 def hedges_g(h: np.ndarray, s: np.ndarray) -> float:
-    """TODO: (mean_s - mean_h) / pooled SD * (1 - 3 / (4 (n_h + n_s) - 9))."""
+    """(mean_s - mean_h) / pooled SD * (1 - 3 / (4 (n_h + n_s) - 9))."""
     h, s = _finite(h), _finite(s)
     nh, ns = len(h), len(s)
     if nh < 2 or ns < 2:
@@ -56,7 +57,7 @@ def hedges_g(h: np.ndarray, s: np.ndarray) -> float:
 
 
 def bootstrap_ci(h, s, stat, rng, n_boot, level) -> tuple[float, float]:
-    """TODO: resample subjects WITH replacement WITHIN each group; 2.5 / 97.5 percentiles of stat."""
+    """resample subjects WITH replacement WITHIN each group; 2.5 / 97.5 percentiles of stat."""
     h, s = _finite(h), _finite(s)
     if not len(h) or not len(s):
         return np.nan, np.nan
@@ -66,7 +67,7 @@ def bootstrap_ci(h, s, stat, rng, n_boot, level) -> tuple[float, float]:
 
 
 def bh_fdr(p: np.ndarray) -> np.ndarray:
-    """TODO: Benjamini-Hochberg q-values (keep NaN where p is NaN)."""
+    """Benjamini-Hochberg q-values (keep NaN where p is NaN)."""
     p = np.asarray(p, dtype=float)
     q = np.full_like(p, np.nan)
     ok = np.flatnonzero(np.isfinite(p))
@@ -80,14 +81,25 @@ def bh_fdr(p: np.ndarray) -> np.ndarray:
 
 
 def icc_3_1(Y: np.ndarray) -> float:
-    """TODO: ICC(3,1) two-way mixed, consistency, single measure. Y: subjects x 2 halves.
+    """ICC(3,1) two-way mixed, consistency, single measure. Y: subjects x 2 halves.
     ICC = (MS_rows - MS_error) / (MS_rows + (k - 1) MS_error)."""
-    raise NotImplementedError
+    Y = np.asarray(Y, dtype=float)
+    Y = Y[np.isfinite(Y).all(axis=1)]
+    n, k = Y.shape
+    if n < 3:
+        return np.nan
+    grand = Y.mean()
+    ss_rows = k * np.sum((Y.mean(axis=1) - grand) ** 2)
+    ss_cols = n * np.sum((Y.mean(axis=0) - grand) ** 2)
+    ss_err = np.sum((Y - grand) ** 2) - ss_rows - ss_cols
+    ms_rows, ms_err = ss_rows / (n - 1), ss_err / ((n - 1) * (k - 1))
+    den = ms_rows + (k - 1) * ms_err
+    return float((ms_rows - ms_err) / den) if den > 0 else np.nan
 
 
 # ---------------------------------------------------------------------------- analyses
 def group_comparison(df: pd.DataFrame, cfg: dict, rng) -> pd.DataFrame:
-    """TODO. For each primary parameter column:
+    """For each primary parameter column:
     n_h, n_s, median + IQR per group, Mann-Whitney U two-sided p, Cliff's delta [95 % CI],
     Hedges g, AUC [95 % CI], separation = max(AUC, 1-AUC), BH q across the PRIMARY parameters,
     expected direction (from config), observed direction, 'as_expected' (bool; two-sided ones -> NA).
@@ -138,14 +150,29 @@ def _finite(x) -> np.ndarray:
 
 
 def reliability(split: pd.DataFrame, cfg: dict) -> pd.DataFrame:
-    """TODO. From parameters_split_half.csv: for each parameter and group, ICC(3,1) between half a and
+    """From parameters_split_half.csv: for each parameter and group, ICC(3,1) between half a and
     half b across subjects, SEM = SD * sqrt(1 - ICC), MDC95 = 1.96 * sqrt(2) * SEM, rating
     (<0.5 poor, 0.5-0.75 moderate, 0.75-0.9 good, >0.9 excellent)."""
-    raise NotImplementedError
+    st = cfg["stats"]
+    z = norm.ppf(0.5 + st["ci_level"] / 2)                  # 1.96 for 95 %
+    names = ["poor", "moderate", "good", "excellent"]
+    rows = []
+    for c in primary_columns(split):
+        for g in ("healthy", "stroke"):
+            w = split[split.group == g].pivot(index="subject", columns="half", values=c)
+            Y = w[["a", "b"]].to_numpy(float)
+            ok = np.isfinite(Y).all(axis=1)
+            icc = icc_3_1(Y)
+            sd = np.std(Y[ok], ddof=1) if ok.sum() > 1 else np.nan
+            sem = sd * np.sqrt(max(1 - icc, 0)) if np.isfinite(icc) else np.nan
+            rating = names[int(np.searchsorted(st["icc_ratings"], icc, side="right"))] if np.isfinite(icc) else "n/a"
+            rows.append({"parameter": c, "group": g, "n": int(ok.sum()), "icc_3_1": icc, "sd": sd,
+                         "sem": sem, "mdc": z * np.sqrt(2) * sem, "rating": rating})
+    return pd.DataFrame(rows)
 
 
 def composite_loso(df: pd.DataFrame, cfg: dict, rng) -> dict:
-    """TODO. Leave-one-subject-out composite score, in the fixed order of subjects.csv:
+    """Leave-one-subject-out composite score, in the fixed order of subjects.csv:
     for each left-out subject:
       1. on the TRAINING subjects only, rank parameters by Mann-Whitney p (ties: |delta|), take top k
          (cfg stats.composite_top_k);
@@ -155,7 +182,145 @@ def composite_loso(df: pd.DataFrame, cfg: dict, rng) -> dict:
     Report: AUC of composite with bootstrap CI, permutation p (shuffle labels, repeat the WHOLE
     procedure n_perm times), and how often each parameter was selected (selection stability).
     Selection MUST happen inside the fold - selecting on all data first would inflate the AUC."""
-    raise NotImplementedError
+    st = cfg["stats"]
+    cols = primary_columns(df)
+    X = df[cols].to_numpy(float)
+    y = (df["group"] == "stroke").to_numpy()
+    scores, chosen = _loso_scores(X, y, st["composite_top_k"])
+    auc = auc_stroke_higher(scores[~y], scores[y])
+    lo, hi = bootstrap_ci(scores[~y], scores[y], auc_stroke_higher, rng, st["n_boot"], st["ci_level"])
+    perm = []
+    for _ in range(st["n_perm"]):                     # repeat the WHOLE procedure with shuffled labels
+        yp = rng.permutation(y)
+        sp, _sel = _loso_scores(X, yp, st["composite_top_k"])
+        perm.append(auc_stroke_higher(sp[~yp], sp[yp]))
+    p_perm = (1 + np.sum(np.array(perm) >= auc)) / (len(perm) + 1)
+    sel = pd.Series([cols[j] for top in chosen for j in top]).value_counts()
+    selection = pd.DataFrame({"parameter": cols, "times_selected": [int(sel.get(c, 0)) for c in cols]})
+    selection["fraction_of_folds"] = selection["times_selected"] / len(y)
+    return {"auc": auc, "auc_ci_low": lo, "auc_ci_high": hi, "p_perm": float(p_perm), "n_perm": int(st["n_perm"]),
+            "top_k": int(st["composite_top_k"]), "n_h": int((~y).sum()), "n_s": int(y.sum()),
+            "scores": pd.DataFrame({"subject": df["subject"], "group": df["group"], "composite": scores,
+                                    "selected": [";".join(cols[j] for j in top) for top in chosen]}),
+            "selection": selection.sort_values("times_selected", ascending=False, ignore_index=True)}
+
+
+def _loso_scores(X: np.ndarray, y: np.ndarray, k: int) -> tuple[np.ndarray, list]:
+    """Composite score of each left-out subject (unit: mean signed z vs training healthy) and the k
+    parameter indices chosen in each fold. Selection uses the training subjects of that fold only."""
+    scores, chosen = np.full(len(y), np.nan), []
+    for i in range(len(y)):
+        tr = np.arange(len(y)) != i
+        H, S = X[tr & ~y], X[tr & y]
+        p = mannwhitneyu(S, H, alternative="two-sided", axis=0, nan_policy="omit").pvalue   # all parameters at once
+        p = np.where(np.isfinite(p), p, np.inf)
+        d = np.array([abs(cliffs_delta(H[:, j], S[:, j])) for j in range(X.shape[1])])
+        top = list(np.lexsort((-d, p))[:k])                       # sort by p, ties by larger |delta|
+        z = []
+        for j in top:
+            h, s = _finite(X[tr & ~y, j]), _finite(X[tr & y, j])
+            sign = np.sign(cliffs_delta(h, s)) or 1.0
+            sd = h.std(ddof=1) if len(h) > 1 else np.nan
+            z.append(sign * (X[i, j] - h.mean()) / sd if sd > 0 else np.nan)
+        z = np.array(z, dtype=float)
+        scores[i] = np.nanmean(z) if np.isfinite(z).any() else np.nan
+        chosen.append(top)
+    return scores, chosen
+
+
+def per_muscle_comparison(pm: pd.DataFrame, cfg: dict, rng) -> pd.DataFrame:
+    """SECONDARY table: one row per parameter x muscle/pair; BH across ALL its rows (own FDR family)."""
+    rows = []
+    for (par, mus), d in pm.groupby(["parameter", "muscle"], sort=False):
+        rows.append({"parameter": par, "muscle": mus} | compare_groups(
+            d.loc[d.group == "healthy", "value"].to_numpy(float),
+            d.loc[d.group == "stroke", "value"].to_numpy(float), cfg, rng))
+    out = pd.DataFrame(rows)
+    expl = out["parameter"].str.startswith("exploratory")
+    out["q_bh_secondary"] = np.nan
+    out.loc[~expl, "q_bh_secondary"] = bh_fdr(out.loc[~expl, "p"].to_numpy())
+    out["label"] = np.where(expl, "exploratory (not in FDR family)", "secondary")
+    return out
+
+
+def correlation_table(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """Spearman rho between primary parameters, long format: scope = all subjects / healthy / stroke.
+    Pooled 'all' correlations are inflated by the group difference itself; within-group rho shows whether
+    two parameters share information beyond healthy-vs-stroke."""
+    cols, rows = primary_columns(df), []
+    for scope, d in (("all", df), ("healthy", df[df.group == "healthy"]), ("stroke", df[df.group == "stroke"])):
+        for i, a in enumerate(cols):
+            for b in cols[i + 1:]:
+                ok = d[[a, b]].dropna()
+                r, p = spearmanr(ok[a], ok[b]) if len(ok) > 2 else (np.nan, np.nan)
+                rows.append({"scope": scope, "param_a": a, "param_b": b, "n": len(ok), "rho": float(r), "p": float(p),
+                             "strong": bool(np.isfinite(r) and abs(r) >= cfg["stats"]["strong_correlation"])})
+    return pd.DataFrame(rows)
+
+
+def exploratory_comparison(df: pd.DataFrame, cfg: dict, rng) -> pd.DataFrame:
+    """Group comparison for EXPLORATORY columns (no P-number). Unadjusted p, NOT in the FDR family."""
+    cols = [c for c in df.columns if c.startswith("exploratory")]
+    rows = [{"parameter": c, "label": "exploratory (not in FDR family)"} | compare_groups(
+        df.loc[df.group == "healthy", c].to_numpy(float), df.loc[df.group == "stroke", c].to_numpy(float), cfg, rng)
+        for c in cols]
+    return pd.DataFrame(rows)
+
+
+def make_summary(res, cfg: dict) -> dict:
+    """Every number the report text quotes, read back from the saved result files."""
+    import json
+    g = pd.read_csv(res / "group_comparison.csv")
+    sig = g[g["significant"]]
+    best = g.iloc[0]
+    out = {"n_healthy": int(best["n_h"]), "n_stroke": int(best["n_s"]), "n_primary": len(g),
+           "alpha": cfg["stats"]["alpha"], "n_significant": len(sig), "significant": list(sig["parameter"]),
+           "best_parameter": best["parameter"], "best_auc": best["auc"],
+           "best_auc_ci": [best["auc_ci_low"], best["auc_ci_high"]], "best_separation": best["separation"],
+           "primary": {r.parameter: {"auc": r.auc, "auc_ci": [r.auc_ci_low, r.auc_ci_high], "p": r.p, "q": r.q_bh,
+                                     "cliffs_delta": r.cliffs_delta, "median_healthy": r.median_healthy,
+                                     "median_stroke": r.median_stroke, "observed": r.observed}
+                       for r in g.itertuples()}}
+    f = res / "group_comparison_exploratory.csv"
+    if f.exists():
+        e = pd.read_csv(f)
+        out["exploratory"] = {r.parameter: {"auc": r.auc, "auc_ci": [r.auc_ci_low, r.auc_ci_high], "p_unadjusted": r.p,
+                                            "median_healthy": r.median_healthy, "median_stroke": r.median_stroke}
+                              for r in e.itertuples()}
+    f = res / "reliability.csv"
+    if f.exists():
+        rel = pd.read_csv(f)
+        out["reliability"] = {f"{r.parameter}|{r.group}": {"icc": r.icc_3_1, "rating": r.rating, "mdc": r.mdc}
+                              for r in rel.itertuples()}
+    f = res / "correlation.csv"
+    if f.exists():
+        c = pd.read_csv(f)
+        sp = set(sig["parameter"])
+        among = c[c.param_a.isin(sp) & c.param_b.isin(sp)]
+        out["correlation_significant_params"] = {f"{r.param_a}|{r.param_b}|{r.scope}": r.rho for r in among.itertuples()}
+        out["n_strong_pairs_all"] = int(c[(c.scope == "all") & c.strong].shape[0])
+    f = res / "composite.json"
+    if f.exists():
+        out["composite"] = json.loads(f.read_text(encoding="utf-8"))
+        s = pd.read_csv(res / "composite_selection.csv")
+        out["composite_selection"] = dict(zip(s["parameter"], s["fraction_of_folds"]))
+    f = res / "robustness.csv"
+    if f.exists():
+        r = pd.read_csv(f)
+        out["robustness_runs"] = sorted(r["run"].unique())
+        out["robustness_same_list_all_runs"] = bool(r["same_significant_list_as_main"].all())
+        out["robustness_auc_max_change"] = float(
+            (r.pivot(index="parameter", columns="run", values="auc").sub(
+                r[r.run == "main"].set_index("parameter")["auc"], axis=0)).abs().max().max())
+    f = res / "sensitivity_p6.csv"
+    if f.exists():
+        p6 = pd.read_csv(f).set_index("row")
+        out["p6_sensitivity"] = {
+            "missing_healthy": [int(p6.loc["missing_healthy", "targets_missing"]), int(p6.loc["missing_healthy", "targets_total"])],
+            "missing_stroke": [int(p6.loc["missing_stroke", "targets_missing"]), int(p6.loc["missing_stroke", "targets_total"])],
+            "full_targets_auc": float(p6.loc["full_targets_only", "auc"]),
+            "full_targets_p": float(p6.loc["full_targets_only", "p"])}
+    return out
 
 
 def p6_sensitivity(res, cfg: dict, rng) -> pd.DataFrame:
@@ -219,14 +384,18 @@ def main():
     save_csv(group_comparison(df, cfg, rng), res / "group_comparison.csv")
     save_csv(p6_sensitivity(res, cfg, rng), res / "sensitivity_p6.csv")
 
-    # TODO (stage 6, not yet implemented):
-    # secondary per-muscle table from parameters_subject_muscle.csv (BH across ALL its rows)
-    # save_csv(reliability(pd.read_csv(res / "parameters_split_half.csv"), cfg), res / "reliability.csv")
-    # Spearman correlation between primary parameters (all subjects) -> correlation.csv
-    # save_json(composite_loso(df, cfg, rng), res / "composite.json") (+ scores / selection CSVs)
-    # summary.json: n per group, number of parameters with q < alpha, best parameter + its AUC,
-    #               composite AUC [CI] and permutation p - everything the report text quotes.
-
+    save_csv(exploratory_comparison(df, cfg, rng), res / "group_comparison_exploratory.csv")
+    if a.tag and a.tag.startswith(("threshold", "no_rectify", "exclude")):
+        return                                   # robustness runs only need the primary comparison
+    pm = pd.read_csv(res / "parameters_subject_muscle.csv")
+    save_csv(per_muscle_comparison(pm, cfg, rng), res / "group_comparison_per_muscle.csv")
+    save_csv(reliability(pd.read_csv(res / "parameters_split_half.csv"), cfg), res / "reliability.csv")
+    save_csv(correlation_table(df, cfg), res / "correlation.csv")
+    comp = composite_loso(df, cfg, rng)
+    save_csv(comp.pop("scores"), res / "composite_scores.csv")
+    save_csv(comp.pop("selection"), res / "composite_selection.csv")
+    save_json(comp, res / "composite.json")
+    save_json(make_summary(res, cfg), res / "summary.json")
 
 if __name__ == "__main__":
     main()

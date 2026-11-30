@@ -101,8 +101,9 @@ def split_half_table(long: pd.DataFrame, half_rows: pd.DataFrame, halves: dict) 
 
 
 def _param_number(name: str) -> int:
-    """'P10_synergy_vaf1' -> 10 (for column order)."""
-    return int(name.split("_")[0][1:])
+    """'P10_synergy_vaf1' -> 10 (for column order); exploratory columns (no P-number) go last."""
+    head = name.split("_")[0]
+    return int(head[1:]) if head[:1] == "P" and head[1:].isdigit() else 10 ** 6
 
 
 def main():

@@ -16,7 +16,7 @@ Rules for every function (see CLAUDE.md):
 - Return NaN (not an error) when there is not enough data, and keep "n" honest.
 - Add a docstring line stating the unit.
 
-P3 is implemented as a worked example of the pattern. The other 9 are TODO.
+All 10 are implemented; P10 also returns one exploratory row (centred VAF, outside the FDR family).
 """
 from __future__ import annotations
 
@@ -76,7 +76,6 @@ def sample_entropy(x: np.ndarray, m: int, r: float) -> float:
 def p1_fragmentation(trial: Trial, cfg: dict) -> list[dict]:
     """P1 Activation fragmentation - unit: peaks per movement. Expected: higher in stroke.
 
-    TODO: implement.
     For each muscle j and each movement:
       1. env = envelope segment of muscle j; low-pass it (4th-order Butterworth, zero-phase,
          cutoff cfg[...]["lowpass_hz"] = 6 Hz).
@@ -105,7 +104,6 @@ def p1_fragmentation(trial: Trial, cfg: dict) -> list[dict]:
 def p2_repetition_consistency(trial: Trial, cfg: dict) -> list[dict]:
     """P2 Repetition consistency - unit: mean Pearson r (-1..1). Expected: lower in stroke.
 
-    TODO: implement.
     For each muscle j:
       1. take the envelope of muscle j in each movement; resample each to n_points (101) with
          np.interp so all movements have the same length (time-normalised 0-100 %).
@@ -130,7 +128,6 @@ def p2_repetition_consistency(trial: Trial, cfg: dict) -> list[dict]:
 def p4_median_frequency(trial: Trial, cfg: dict) -> list[dict]:
     """P4 Median frequency - unit: Hz. Expected: two-sided (literature mixed).
 
-    TODO: implement.
     For each muscle j: Welch PSD (nperseg from config, Hann, 50 % overlap) of the CLEANED RAW EMG in
     each movement; average the PSDs over movements (weight by segment count); keep 20-450 Hz;
     value = frequency where the cumulative power reaches 50 %.
@@ -159,7 +156,6 @@ def p4_median_frequency(trial: Trial, cfg: dict) -> list[dict]:
 def p5_kurtosis(trial: Trial, cfg: dict) -> list[dict]:
     """P5 Amplitude kurtosis - unit: excess kurtosis (0 for a Gaussian). Expected: two-sided.
 
-    TODO: implement.
     For each muscle j:
       1. split each movement of the CLEANED RAW EMG into non-overlapping windows of window_s (0.1 s);
       2. keep windows whose mean envelope >= min_envelope_frac (0.5) * the movement's envelope max
@@ -180,7 +176,6 @@ def p5_kurtosis(trial: Trial, cfg: dict) -> list[dict]:
 def p6_sample_entropy(trial: Trial, cfg: dict) -> list[dict]:
     """P6 Sample entropy - unit: dimensionless. Expected: lower in stroke.
 
-    TODO: implement.
     Same window selection as P5 but window_s = 0.25 s. For each kept window x:
       SampEn(m, r) with m = 2, r = r_frac * std(x)  (r_frac = 0.2), Chebyshev distance,
       SampEn = -ln(A / B), A = matches of length m+1, B = matches of length m (exclude self-matches).
@@ -211,7 +206,6 @@ def p3_movement_duration(trial: Trial, cfg: dict) -> list[dict]:
 def p8_antagonist_correlation(trial: Trial, cfg: dict) -> list[dict]:
     """P8 Agonist-antagonist envelope correlation - unit: Pearson r. Expected: higher in stroke.
 
-    TODO: implement.
     For each pair in cfg[...]["pairs"] (BIC-TRI, AD-PD) and each movement: Pearson r between the two
     envelopes; value = mean r over movements. One row per pair, muscle = "BIC-TRI" / "AD-PD".
     Meaning: MVC-free co-activation - do opposing muscles rise and fall together?
@@ -230,7 +224,6 @@ def p8_antagonist_correlation(trial: Trial, cfg: dict) -> list[dict]:
 def p7_beta_coherence(trials: list[Trial], cfg: dict) -> list[dict]:
     """P7 Intermuscular beta coherence - unit: magnitude-squared coherence (0..1). Expected: two-sided.
 
-    TODO: implement.
     For each of the 28 muscle pairs:
       1. signal = cleaned raw EMG, full-wave rectified if cfg rectify is true (common practice);
       2. for EVERY movement of EVERY trial compute Welch auto-spectra Pxx, Pyy and cross-spectrum Pxy
@@ -271,7 +264,6 @@ def p7_beta_coherence(trials: list[Trial], cfg: dict) -> list[dict]:
 def p9_direction_tuning(trials: list[Trial], cfg: dict) -> list[dict]:
     """P9 Direction tuning depth - unit: (max - min) / mean, scale-free. Expected: lower in stroke.
 
-    TODO: implement.
     For each muscle: a_t = mean envelope during the movements of target t;
     value = (max_t a_t - min_t a_t) / mean_t a_t over the targets in `trials`. Needs >= 2 targets.
     Rows: one per muscle, target = "ALL". (Replaces the %MVC tuning from the earlier analysis.)
@@ -290,7 +282,6 @@ def p9_direction_tuning(trials: list[Trial], cfg: dict) -> list[dict]:
 def p10_synergy_vaf1(trials: list[Trial], cfg: dict) -> list[dict]:
     """P10 One-synergy VAF - unit: fraction 0..1. Expected: higher in stroke.
 
-    TODO: implement.
       1. concatenate the envelopes of all movements of all trials -> (n, 8);
       2. resample to resample_hz (100 Hz) by averaging consecutive samples;
       3. divide each muscle by its own maximum (scale-free);
@@ -299,23 +290,30 @@ def p10_synergy_vaf1(trials: list[Trial], cfg: dict) -> list[dict]:
     Rows: one row, muscle = "ALL", target = "ALL".
     Meaning: how much of all muscle activity one single "muscle team" explains; high = less independent
     control of muscles.
+
+    EXPLORATORY second row "exploratory_vaf1_centred" (not primary, not in the FDR family): the same
+    NMF fit scored with the centred VAF of Israely et al. 2018 eq. 2,
+    VAF_c = 1 - sum((E - W H)^2) / sum((E - muscle mean)^2). It ignores how much of the activity is a
+    constant level and only scores the modulation; it can be < 0 when one synergy fits the modulation badly.
     """
     segs = [s for tr in trials for s in segments(tr, "env")]
     if not segs:
-        return [_row("P10_synergy_vaf1", "ALL", "ALL", np.nan, 0)]
+        return [_row(n, "ALL", "ALL", np.nan, 0) for n in ("P10_synergy_vaf1", "exploratory_vaf1_centred")]
     E = np.concatenate(segs)
     step = max(1, int(round(trials[0].fs / cfg["parameters"]["P10_synergy_vaf1"]["resample_hz"])))
     nb = len(E) // step
     E = E[: nb * step].reshape(nb, step, E.shape[1]).mean(axis=1)    # average consecutive samples
     mx = E.max(axis=0) if nb else np.zeros(E.shape[1])
     if nb < 2 or (mx <= 0).any():
-        return [_row("P10_synergy_vaf1", "ALL", "ALL", np.nan, nb)]
+        return [_row(n, "ALL", "ALL", np.nan, nb) for n in ("P10_synergy_vaf1", "exploratory_vaf1_centred")]
     E = np.clip(E / mx, 0, None)
     nmf = NMF(n_components=1, init="nndsvda", random_state=cfg["seed"],
               max_iter=cfg["parameters"]["P10_synergy_vaf1"]["nmf_max_iter"])
     W = nmf.fit_transform(E)
-    vaf = 1 - np.sum((E - W @ nmf.components_) ** 2) / np.sum(E ** 2)
-    return [_row("P10_synergy_vaf1", "ALL", "ALL", vaf, nb)]
+    sse = np.sum((E - W @ nmf.components_) ** 2)
+    sst_c = np.sum((E - E.mean(axis=0)) ** 2)
+    return [_row("P10_synergy_vaf1", "ALL", "ALL", 1 - sse / np.sum(E ** 2), nb),
+            _row("exploratory_vaf1_centred", "ALL", "ALL", 1 - sse / sst_c if sst_c > 0 else np.nan, nb)]
 
 
 PER_TRIAL = [p1_fragmentation, p2_repetition_consistency, p3_movement_duration, p4_median_frequency,

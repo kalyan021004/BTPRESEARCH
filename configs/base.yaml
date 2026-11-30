@@ -103,6 +103,8 @@ stats:
   n_boot: 5000
   n_perm: 2000
   composite_top_k: 3           # parameters chosen INSIDE each leave-one-out fold
+  icc_ratings: [0.5, 0.75, 0.9]  # poor < 0.5 <= moderate < 0.75 <= good < 0.9 <= excellent (Koo & Li 2016)
+  strong_correlation: 0.7      # |Spearman rho| at or above this = 'strong' (redundancy)
 
 sensitivity:                   # Stage 5: `python -m src.extract --exclude` -> results/ablations/exclude_flagged/
   exclude_trials:              # the 5 files with 6 detected movements (PROGRESS.md decisions log)
