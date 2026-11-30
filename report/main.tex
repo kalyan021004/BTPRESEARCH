@@ -97,7 +97,140 @@ this project, and because of the earlier finding that the MVC is unreliable afte
 not used anywhere.
 
 
-% SECTION 3 METHODS
+\section{Methods}
+\label{sec:methods}
+
+All settings below are fixed in one configuration file (\texttt{configs/base.yaml}) and were chosen
+before the group comparison was run. The analysis was written in Python (NumPy, SciPy, pandas,
+scikit-learn) and is fully reproducible with a fixed random seed.
+
+\subsection{Signal processing}
+For each channel we removed the offset, applied a zero-phase fourth-order Butterworth band-pass
+filter (20--450\,Hz) and a zero-phase 50\,Hz notch filter ($Q = 30$). The amplitude envelope was a
+sliding root-mean-square (RMS) over 58 samples (about 30\,ms), the same window the recording
+software used for its RMS output.
+
+\subsection{Finding the reaches}
+The five reaches in each file were detected from all eight envelopes together. Each envelope was
+divided by its 99th percentile, the eight were summed, and the sum was smoothed with a 0.3\,s moving
+average. A reach was any stretch where this combined activity stayed above 25\,\% of the way from
+rest (10th percentile) to peak (99th percentile) for at least 0.5\,s. Only samples inside the
+detected reaches were used for the parameters.
+
+The rule was checked on every file. It found five reaches in all but 5 of the 189 target files;
+the 5 exceptions (S\_12 T3, S\_12 T5, S\_13 T2, S\_13 T3, S\_13 T4) each gave six, and all came
+from two stroke patients. Visual inspection showed that three of them are reaches split in two by a
+short dip in activity and two contain an extra activation that is not a reach. We did not change
+the rule to remove them (no tuning after seeing the data). Instead, the main analysis uses all
+files, and the robustness checks (Section~\ref{sec:robustness}) repeat it with these five files
+excluded and with a lower and a higher threshold.
+
+\subsection{The ten parameters}
+Table~\ref{tab:table1_definitions} lists the ten primary parameters, their units and the expected
+direction of change in stroke, all fixed in advance. They are computed as follows.
+
+\begin{description}
+  \item[P1 Activation fragmentation] Each muscle's envelope in each reach is low-pass filtered
+    (zero-phase fourth-order Butterworth, 6\,Hz) and its peaks are counted, keeping peaks with a
+    prominence of at least 20\,\% of the maximum. A smooth reach shows one or two bursts per muscle;
+    a jerky, fragmented reach shows more.
+  \item[P2 Repetition consistency] Each muscle's envelope is time-normalised to 101 points per
+    reach; the value is the mean Pearson correlation over all pairs of the five repeats. It measures
+    how alike the activation pattern is from one repeat to the next.
+  \item[P3 Movement duration] Mean duration of the detected reaches.
+  \item[P4 Median frequency] Welch power spectrum of the filtered EMG in each reach (512-sample Hann
+    windows, 50\,\% overlap), averaged over reaches; the frequency that splits the 20--450\,Hz
+    power in half.
+  \item[P5 Amplitude kurtosis] Excess kurtosis of the filtered EMG in non-overlapping 0.1\,s
+    windows, using only windows whose mean envelope is at least 50\,\% of that reach's envelope
+    maximum, so that similar activation levels are compared. The EMG is close to Gaussian when many
+    motor units are active and becomes more peaked with fewer or more synchronised units
+    \cite{TODO}.
+  \item[P6 Sample entropy] Sample entropy \cite{TODO} of the filtered EMG ($m = 2$,
+    $r = 0.2 \times$ the window's standard deviation, Chebyshev distance) in 0.25\,s windows,
+    selected as for P5. It measures how irregular the signal is. The implementation was checked
+    against a direct loop and gives about 2.2 for white noise and close to 0 for a sine wave.
+  \item[P7 Intermuscular beta coherence] For each of the 28 muscle pairs, auto- and cross-spectra
+    of the rectified EMG (512-sample Welch segments) are summed over all reaches of all directions,
+    and the magnitude-squared coherence is averaged over 15--30\,Hz. It reflects a shared
+    beta-band drive to two muscles \cite{TODO}.
+  \item[P8 Agonist--antagonist envelope correlation] Pearson correlation between the envelopes of
+    biceps and triceps, and of anterior and posterior deltoid, within each reach. It is an MVC-free
+    measure of co-activation: do opposing muscles rise and fall together?
+  \item[P9 Direction tuning depth] For each muscle, the mean envelope during the reaches to each of
+    the six directions, $a_t$, gives $(\max_t a_t - \min_t a_t) / \operatorname{mean}_t a_t$. It
+    measures how strongly a muscle changes its activity with reach direction; because it is a ratio,
+    it needs no MVC.
+  \item[P10 One-synergy VAF] The envelopes of all reaches are concatenated, averaged down to
+    100\,Hz and each muscle is divided by its own maximum, giving a non-negative matrix $E$
+    (time $\times$ 8 muscles). A one-component non-negative matrix factorisation $E \approx WH$ is
+    fitted and scored with the uncentred variance accounted for,
+    \begin{equation}
+      \mathrm{VAF}_1 = 1 - \frac{\lVert E - WH \rVert^2}{\lVert E \rVert^2}.
+      \label{eq:vaf}
+    \end{equation}
+    A high value means that one shared ``muscle team'' explains most of the activity, i.e.\ less
+    independent control of the muscles.
+\end{description}
+
+\paragraph{Exploratory centred VAF.} Israely et al.\ \cite{israely2018synergies} scored their
+synergies with a \emph{centred} VAF, in which each muscle's mean is subtracted in the denominator:
+\begin{equation}
+  \mathrm{VAF}_1^{c} = 1 - \frac{\lVert E - WH \rVert^2}{\lVert E - \bar{E} \rVert^2}.
+  \label{eq:vafc}
+\end{equation}
+To compare with that work, we also scored the same one-component fit with Eq.~\eqref{eq:vafc}.
+This was added after the main analysis, so it is labelled \emph{exploratory} everywhere and is not
+part of the corrected family of tests.
+
+\paragraph{Aggregation (fixed in advance).} Parameters P1, P2, P4, P5, P6 and P8 give one value per
+muscle (or pair) per direction; P3 one value per direction; P7, P9 and P10 one value per subject.
+Each subject's primary value is the mean over directions, then the mean over muscles or pairs. A
+direction with no usable window (possible for P6) is skipped in that mean.
+
+\subsection{Statistics}
+\label{sec:stats}
+The subject is the unit of analysis: reaches, windows and directions are never treated as
+independent samples. With 22 subjects there is no train/test split; group statistics use all
+subjects, and the only fitted model (the composite score) uses leave-one-subject-out validation.
+
+\paragraph{Group comparison.} Each primary parameter was compared between groups with a two-sided
+Mann--Whitney U test, and the ten $p$-values were corrected with the Benjamini--Hochberg false
+discovery rate (FDR) procedure \cite{TODO}; a parameter is called significant when $q < 0.05$.
+Effect sizes are Cliff's delta and the equivalent AUC, the probability that a randomly chosen
+stroke value is higher than a randomly chosen healthy value (0.5 means no difference; values below
+0.5 mean lower in stroke). Both have 95\,\% bootstrap confidence intervals (5000 resamples of
+subjects within each group). A secondary table repeats the comparison per muscle or pair, with its
+own FDR correction.
+
+\paragraph{Reliability.} Each parameter was recomputed separately on directions 1, 3, 5 and on
+directions 2, 4, 6. Agreement between the two halves across subjects was measured with the
+intraclass correlation ICC(3,1) in each group, rated poor ($<0.5$), moderate, good ($\geq 0.75$) or
+excellent ($\geq 0.9$) \cite{TODO}, together with the minimal detectable change
+$\mathrm{MDC}_{95} = 1.96\sqrt{2}\,\mathrm{SEM}$.
+
+\paragraph{Redundancy.} Spearman correlations between the ten parameters were computed over all
+subjects and within each group. Correlations over all subjects are inflated by the group difference
+itself, so redundancy was judged mainly from the within-group values; $|\rho| \geq 0.7$ was called
+strong.
+
+\paragraph{Composite score.} To see whether combining parameters helps, a composite score was
+built with leave-one-subject-out validation. In each fold, using the 21 training subjects only, the
+parameters were ranked by Mann--Whitney $p$ and the top three were chosen. The left-out subject was
+then $z$-scored against the training healthy mean and standard deviation of each chosen parameter,
+signed so that positive always means ``more stroke-like'', and the three values were averaged.
+Selecting inside each fold avoids the optimistic bias of choosing parameters on all data first. The
+composite's AUC has a bootstrap confidence interval, and its significance was tested by repeating
+the whole procedure 2000 times with shuffled group labels.
+
+\subsection{Robustness checks}
+\label{sec:robustness}
+The full pipeline was repeated with (i) a lower (20\,\%) and (ii) a higher (30\,\%) reach-detection
+threshold, (iii) coherence computed without rectification, and (iv) the five flagged files
+excluded. For P6, which can lose directions with no usable window, we also (v) counted the missing
+directions in each group and repeated the P6 comparison using only muscle values available for all
+six directions. Checks (i)--(v) were planned before the group comparison was run.
+
 
 % SECTION 4 RESULTS
 
